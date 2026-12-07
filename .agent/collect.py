@@ -19,7 +19,7 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
-from common import (AGENT_DIR, BOT_LOGIN, ROOT, STATE_RE, FetchError, decode_state, http, http_json,
+from common import (AGENT_DIR, BOT_LOGIN, LABEL, ROOT, STATE_RE, FetchError, decode_state, http, http_json,
                     load_sources, write_json)
 
 SOURCES = load_sources()
@@ -41,7 +41,7 @@ def safe(value: object, limit: int = 80) -> object:
     if value is None or isinstance(value, bool):
         return value
     text = str(value)
-    return text if len(text) <= limit and _SAFE.fullmatch(text) else "(verworfen: unerwartetes Format)"
+    return text if len(text) <= limit and _SAFE.fullmatch(text) else "(discarded: unexpected format)"
 
 
 def add_untrusted(source: str, kind: str, text: str, limit: int) -> None:
@@ -266,7 +266,7 @@ def collect_xml_hardening() -> dict:
 def previous_state(use_issue: bool) -> tuple[dict, str]:
     if use_issue:
         repo = SOURCES["fork"]["repo"]
-        query = urllib.parse.urlencode({"labels": "monatspruefung", "state": "all", "creator": BOT_LOGIN,
+        query = urllib.parse.urlencode({"labels": LABEL, "state": "all", "creator": BOT_LOGIN,
                                         "sort": "created", "direction": "desc", "per_page": 20})
         try:
             for issue in get(f"https://api.github.com/repos/{repo}/issues?{query}", github=True):
@@ -278,7 +278,7 @@ def previous_state(use_issue: bool) -> tuple[dict, str]:
                 if match:
                     return decode_state(match.group(1)), f"issue #{issue['number']}"
         except FetchError as e:
-            print(f"Vorheriger Stand aus Issues nicht lesbar ({e}), nehme Baseline.", file=sys.stderr)
+            print(f"Previous state not readable from issues ({e}), using baseline.", file=sys.stderr)
     return json.loads((AGENT_DIR / "state" / "baseline.json").read_text(encoding="utf-8")), "baseline.json"
 
 
@@ -297,14 +297,14 @@ def diff(prev: object, cur: object, path: str = "") -> list[str]:
         for key in sorted(set(prev) | set(cur)):
             sub = f"{path}.{key}" if path else key
             if key not in prev:
-                changes.append(f"neu: {sub} = {cur[key]!r}")
+                changes.append(f"new: {sub} = {cur[key]!r}")
             elif key not in cur:
-                changes.append(f"entfallen: {sub} (war {prev[key]!r})")
+                changes.append(f"removed: {sub} (was {prev[key]!r})")
             else:
                 changes.extend(diff(prev[key], cur[key], sub))
         return changes
     if prev != cur:
-        return [f"geändert: {path}: {prev!r} -> {cur!r}"]
+        return [f"changed: {path}: {prev!r} -> {cur!r}"]
     return []
 
 
@@ -356,8 +356,8 @@ def main() -> int:
     write_json("changes.json", changes)
     write_json("untrusted.json", kept)
     errors = [c for c in diff({}, snapshot) if "error" in c or "removed" in c]
-    print(f"Gesammelt: {len(changes)} Änderungen gegenüber {prev_source}, {len(kept)} externe Texte, "
-          f"{len(errors)} Quellen mit Fehlern.")
+    print(f"Collected: {len(changes)} changes against {prev_source}, {len(kept)} external texts, "
+          f"{len(errors)} sources with errors.")
     return 0
 
 

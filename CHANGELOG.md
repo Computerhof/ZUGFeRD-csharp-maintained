@@ -7,6 +7,9 @@ only in `Directory.Build.props`. Releases are Git tags `vX.Y.Z`. History of the 
 ## [Unreleased]
 
 ### Changed
+- Monthly check in English: workflow `monthly-check.yml` (was `monatspruefung.yml`), issues "Monthly check YYYY-MM"
+  with label `monthly-check`, report and messages in English, error class `SecretMissing` (was `SecretFehlt`),
+  `docs/AGENT.md` translated. The state marker is now `monthly-check-state:v1`; no report with the old marker exists.
 - **CII address lines follow EN 16931** (ZUGFeRD 1.0, 2.0 and 2.3/Factur-X): `LineOne` is the street (`Party.Street`,
   BT-35/BT-50/...), `LineTwo` the additional line (`Party.Street2`, BT-36/BT-51/...). Before, `Street2` (or
   `ContactName`) was written to `LineOne` and the street to `LineTwo`, and reading did the reverse; UBL read and
