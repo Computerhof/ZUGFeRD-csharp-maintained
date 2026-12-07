@@ -7,6 +7,8 @@ If you like to dig into the structure, you find cure here:
 
 
 * ZUGFeRD / Factur-X: https://www.ferd-net.de/
+  Specifications, schemas and samples of new versions (2.5 and later) are not part of this repository; download them
+  from FeRD: https://www.ferd-net.de/download-zugferd
 
 * UBL: https://docs.peppol.eu/poacc/billing/3.0/syntax/ubl-invoice/
 
