@@ -25,14 +25,14 @@ using System.Xml.Linq;
 namespace s2industries.ZUGFeRD
 {
     /// <summary>
-    /// Zu- und Abschlag
+    /// Allowance and charge
     ///
-    /// Beispiel:
+    /// Example:
     /// <SpecifiedTradeAllowanceCharge>
 	///   <ChargeIndicator>false</ChargeIndicator>
     ///      <BasisAmount currencyID="EUR">137.30</BasisAmount>
     ///      <ActualAmount>13.73</ActualAmount>
-    ///      <Reason>Sondernachlass</Reason>
+    ///      <Reason>Special discount</Reason>
     ///      <CategoryTradeTax>
     ///        <TypeCode>VAT</TypeCode>
     ///        <CategoryCode>S</CategoryCode>

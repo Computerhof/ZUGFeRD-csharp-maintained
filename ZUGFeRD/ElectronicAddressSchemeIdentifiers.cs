@@ -387,13 +387,13 @@ namespace s2industries.ZUGFeRD
         BusinessRegistersNetwork,
 
         /// <summary>
-        /// Österreichische Umsatzsteuer-Identifikationsnummer
+        /// Austrian VAT identification number
         /// </summary>
         [EnumStringValue("9914")]
         AustrianVatNumber,
 
         /// <summary>
-        /// Österreichisches Verwaltungs bzw. Organisationskennzeichen
+        /// Austrian administrative or organisation code
         /// </summary>
         [EnumStringValue("9915")]
         AustrianAdministrativeCode,
@@ -405,7 +405,7 @@ namespace s2industries.ZUGFeRD
         Swift,
 
         /// <summary>
-        /// Kennziffer des Unternehmensregisters
+        /// Company register number
         /// </summary>
         [EnumStringValue("9919")]
         CompanyRegisterNumber,

@@ -33,40 +33,40 @@ namespace s2industries.ZUGFeRD
     public enum ReferenceTypeCodes
     {
         /// <summary>
-        /// Auftragsbestätigungsnummer
+        /// Order confirmation number
         /// </summary>
         AAA,
 
         /// <summary>
-        /// Proforma-Rechnung
+        /// Proforma invoice
         /// </summary>
         AAB,
 
         /// <summary>
-        /// Angebotsnummer
+        /// Quotation number
         /// </summary>
         AAG,
 
         /// <summary>
-        /// Lieferauftragsnummer
+        /// Delivery order number
         /// </summary>
         AAJ,
 
         /// <summary>
-        /// Zeichnungsnummer
+        /// Drawing number
         /// </summary>
         AAL,
 
         /// <summary>
-        /// Frachtbriefnummer
+        /// Waybill number
         /// </summary>
         AAM,
 
         /// <summary>
-        /// Transportdokumenten-Nummer
+        /// Transport document number
         ///
-        /// Referenz zu einem Transportdokument, vergeben vom Frachtführer oder seinem Agenten. (z.B.
-        /// Paketdienst-Zustell-Nr.)
+        /// Reference to a transport document, assigned by the carrier or its agent. (e.g.
+        /// parcel service delivery no.)
         /// </summary>
         AAS,
 
@@ -80,7 +80,7 @@ namespace s2industries.ZUGFeRD
         ABP,
 
         /// <summary>
-        /// Zollerklärungsnummer
+        /// Customs declaration number
         /// </summary>
         ABT,
 
@@ -92,17 +92,17 @@ namespace s2industries.ZUGFeRD
         ABZ,
 
         /// <summary>
-        /// Projektspezifikationsnummer
+        /// Project specification number
         /// </summary>
         AER,
 
         /// <summary>
-        /// Reklamationsummer
+        /// Complaint number
         /// </summary>
         AGG,
 
         /// <summary>
-        /// Vereinbarungs-Nummer
+        /// Agreement number
         /// </summary>
         AJS,
 
@@ -114,29 +114,29 @@ namespace s2industries.ZUGFeRD
         AKG,
 
         /// <summary>
-        /// Nummer einer Rücksendungsanzeige
+        /// Return notice number
         ///
-        /// Referenznummer für eine Rücksendungsanzeige. (z.B. Retourennummer)
+        /// Reference number for a return notice. (e.g. return number)
         /// </summary>
         ALQ,
 
         /// <summary>
-        /// Wareneingangsmeldung-Nummer
+        /// Goods receipt notice number
         /// </summary>
         ALO,
 
         /// <summary>
-        /// Bestandsberichtnr. Bei Inventurdifferenzen in Berechnung
+        /// Stock report no. For inventory differences in the calculation
         /// </summary>
         API,
 
         /// <summary>
-        /// Referenznummer zum Abliefernachweis
+        /// Reference number for the proof of delivery
         /// </summary>
         ASI,
 
         /// <summary>
-        /// Inkasso-Referenz
+        /// Collection reference
         /// </summary>
         AUD,
 
@@ -147,41 +147,39 @@ namespace s2industries.ZUGFeRD
         AUT,
 
         /// <summary>
-        /// Ursprungsbelegnummer
+        /// Original document number
         /// </summary>
         AWR,
 
         /// <summary>
-        /// Aktueller Anfangszählerstand
-        /// (z.B. Kilometerstand eines Fahrzeugs)
+        /// Current opening meter reading
+        /// (e.g. odometer reading of a vehicle)
         /// </summary>
         BA,
 
         /// <summary>
-        /// Rahmenauftragsnummer
+        /// Blanket order number
         /// </summary>
         BO,
 
         /// <summary>
-        /// Vertragsnummer (Käufer)
+        /// Contract number (buyer)
         ///
-        /// Referenznummer vergeben vom Käufer für einen Vertrag (z.B. Abkommennummer)
+        /// Reference number assigned by the buyer to a contract (e.g. agreement number)
         /// </summary>
         BC,
 
         /// <summary>
-        /// Gutschrift
+        /// Credit note
         /// </summary>
         CD,
 
         /// <summary>
-        /// Belastunganzeige
+        /// Debit note
         /// </summary>
         DL,
 
         /// <summary>
-        /// Lieferscheinnummer
-        ///
         ///  Delivery note number
         /// </summary>
         DQ,
@@ -194,14 +192,14 @@ namespace s2industries.ZUGFeRD
         IV,
 
         /// <summary>
-        /// Zählernummer
+        /// Meter number
         ///
-        /// z.B. Zählpunktbezeichnung
+        /// e.g. metering point designation
         /// </summary>
         MG,
 
         /// <summary>
-        /// Vorherige Rechnungsnummer
+        /// Previous invoice number
         /// </summary>
         OI,
 
@@ -213,37 +211,37 @@ namespace s2industries.ZUGFeRD
         ON,
 
         /// <summary>
-        /// Preisliste
+        /// Price list
         /// </summary>
         PL,
 
         /// <summary>
-        /// Packlistennummer
+        /// Packing list number
         /// </summary>
         PK,
 
         /// <summary>
-        /// Bestellantwort
+        /// Purchase order response
         /// </summary>
         POR,
 
         /// <summary>
-        /// Bestelländerung
+        /// Purchase order change
         /// </summary>
         PP,
 
         /// <summary>
-        /// Seriennummer
+        /// Serial number
         /// </summary>
         SE,
 
         /// <summary>
-        /// Transportauftragsnummer
+        /// Transport order number
         /// </summary>
         TIN,
 
         /// <summary>
-        /// Auftragsnummer (Lieferant)
+        /// Order number (supplier)
         /// </summary>
         VN
     }

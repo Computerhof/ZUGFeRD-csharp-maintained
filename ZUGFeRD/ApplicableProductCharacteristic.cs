@@ -19,16 +19,16 @@
 namespace s2industries.ZUGFeRD
 {
     /// <summary>
-    /// Zusätzliche Produkteigenschaft
+    /// Additional product characteristic
     /// </summary>
     public class ApplicableProductCharacteristic
     {
         /// <summary>
-        /// Beschriebene Produkteigenschaft
+        /// Described product characteristic
         /// </summary>
         public string Description { get; set; }
         /// <summary>
-        /// Wert der Eigenschaft
+        /// Value of the characteristic
         /// </summary>
         public string Value { get; set; }
     }

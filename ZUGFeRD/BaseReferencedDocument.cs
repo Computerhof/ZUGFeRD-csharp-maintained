@@ -37,7 +37,7 @@ namespace s2industries.ZUGFeRD
 
 
         /// <summary>
-        /// Bestelldatum / Lieferdatum
+        /// Order date / delivery date
         /// </summary>
         public DateTime? IssueDateTime { get; set; }
     }

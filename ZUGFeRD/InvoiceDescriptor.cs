@@ -447,7 +447,7 @@ namespace s2industries.ZUGFeRD
         public List<PaymentTerms> PaymentTerms { get; internal set; } = new List<PaymentTerms>();
 
         /// <summary>
-        /// Detailangaben zu Vorauszahlungen im Extended-Profil.
+        /// Details of advance payments in the Extended profile.
         ///
         /// BG-X-45
         /// </summary>
@@ -515,7 +515,7 @@ namespace s2industries.ZUGFeRD
         public DateTime? BillingPeriodEnd { get; set; }
 
         /// <summary>
-        /// Code for trade delivery terms / Detailangaben zu den Lieferbedingungen, BT-X-22
+        /// Code for trade delivery terms, BT-X-22
         /// </summary>
         public TradeDeliveryTermCodes? ApplicableTradeDeliveryTermsCode { get; set; }
 
@@ -665,9 +665,9 @@ namespace s2industries.ZUGFeRD
         public void AddNote(string note, SubjectCodes? subjectCode = null, ContentCodes? contentCode = null)
         {
             /*
-             * @todo prüfen:
-             * ST1, ST2, ST3 nur mit AAK
-             * EEV, WEB, VEV nur mit AAJ
+             * @todo check:
+             * ST1, ST2, ST3 only with AAK
+             * EEV, WEB, VEV only with AAJ
              */
 
             this.Notes.Add(new Note(note, subjectCode, contentCode));
@@ -1361,13 +1361,13 @@ namespace s2industries.ZUGFeRD
 
 
         /// <summary>
-        /// Fügt Detailangaben zu einer Vorauszahlung hinzu.
+        /// Adds details of an advance payment.
         ///
         /// BG-X-45
         /// </summary>
-        /// <param name="paidAmount">Gezahlter Vorauszahlungsbetrag</param>
-        /// <param name="receivedDateTime">Datum des Zahlungseingangs</param>
-        /// <returns>Hinzugefügte Vorauszahlung</returns>
+        /// <param name="paidAmount">Amount paid in advance</param>
+        /// <param name="receivedDateTime">Date the payment was received</param>
+        /// <returns>The added advance payment</returns>
         public AdvancePayment AddAdvancePayment(decimal paidAmount, DateTime? receivedDateTime = null)
         {
             AdvancePayment advancePayment = new AdvancePayment
@@ -1381,11 +1381,11 @@ namespace s2industries.ZUGFeRD
 
 
         /// <summary>
-        /// Liefert alle Detailangaben zu Vorauszahlungen.
+        /// Returns all details of advance payments.
         ///
         /// BG-X-45
         /// </summary>
-        /// <returns>Liste der Vorauszahlungen</returns>
+        /// <returns>List of advance payments</returns>
         public List<AdvancePayment> GetAdvancePayments()
         {
             return AdvancePayments;
@@ -1583,7 +1583,7 @@ namespace s2industries.ZUGFeRD
         /// <param name="lineID"></param>
         /// <param name="comment"></param>
         /// <param name="name">The item name (could e.g. be TEXT or COMMENT for comment items)</param>
-        /// <param name="sellerAssignedID">ID of the comment, same as item no for regular invoice lines. Could e.g. bei TEXT or COMMENT</param>
+        /// <param name="sellerAssignedID">ID of the comment, same as item no for regular invoice lines. Could e.g. be TEXT or COMMENT</param>
         public TradeLineItem AddTradeLineCommentItem(string lineID, string comment, string name = "", string sellerAssignedID = "")
         {
             if (String.IsNullOrWhiteSpace(lineID))

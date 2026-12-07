@@ -25,11 +25,11 @@ namespace s2industries.ZUGFeRD
     public enum PaymentTermsType
     {
         /// <summary>
-        /// Skonto indicator
+        /// Skonto (cash discount) indicator
         /// </summary>
         Skonto,
         /// <summary>
-        /// Verzug indicator
+        /// Verzug (late payment) indicator
         /// </summary>
         Verzug
     }

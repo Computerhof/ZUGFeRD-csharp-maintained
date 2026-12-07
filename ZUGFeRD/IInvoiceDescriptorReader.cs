@@ -93,7 +93,7 @@ namespace s2industries.ZUGFeRD
 
         //    var declared = new Dictionary<string, string>();
 
-        //    // Alle deklarierten Namespaces aus dem Dokument einlesen
+        //    // Read all declared namespaces from the document
         //    if (doc.DocumentElement != null)
         //    {
         //        foreach (XmlAttribute attr in doc.DocumentElement.Attributes)
@@ -109,7 +109,7 @@ namespace s2industries.ZUGFeRD
         //        }
         //    }
 
-        //    // Factur-X / ZUGFeRD relevante Namespaces
+        //    // Namespaces relevant to Factur-X / ZUGFeRD
         //    foreach(KeyValuePair<string,string> ns in _Namespaces)
         //    {
         //        _AddNamespaceIfExists(nsmgr, declared, ns.Key, ns.Value);
@@ -133,7 +133,7 @@ namespace s2industries.ZUGFeRD
 
         private void _AddNamespaceIfExists(XmlNamespaceManager mgr, Dictionary<string, string> declared, string prefix, string expectedUri)
         {
-            // Prüfen, ob dieser Namespace im Dokument vorkommt
+            // Check whether this namespace occurs in the document
             bool exists = declared.Values.Contains(expectedUri);
 
             if (exists)

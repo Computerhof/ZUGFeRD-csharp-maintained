@@ -22,36 +22,36 @@ using System.Collections.Generic;
 namespace s2industries.ZUGFeRD
 {
     /// <summary>
-    /// Detailangaben zu einer Vorauszahlung im Extended-Profil (BG-X-45).
+    /// Details of an advance payment in the Extended profile (BG-X-45).
     /// </summary>
     public class AdvancePayment
     {
         /// <summary>
-        /// Gezahlter Vorauszahlungsbetrag. Pflichtangabe innerhalb von BG-X-45.
+        /// Amount paid in advance. Mandatory within BG-X-45.
         /// </summary>
         public decimal? PaidAmount { get; set; }
 
         /// <summary>
-        /// Datum des Zahlungseingangs.
+        /// Date the payment was received.
         /// </summary>
         public DateTime? FormattedReceivedDateTime { get; set; }
 
         /// <summary>
-        /// In der Vorauszahlung enthaltene Steuern. Mindestens ein Eintrag ist erforderlich.
+        /// Taxes included in the advance payment. At least one entry is required.
         /// </summary>
         public List<Tax> IncludedTradeTaxes { get; internal set; } = new List<Tax>();
 
         /// <summary>
-        /// Referenz auf die zugehörige Vorauszahlungsrechnung.
+        /// Reference to the associated advance payment invoice.
         /// </summary>
         public InvoiceReferencedDocument InvoiceSpecifiedReferencedDocument { get; internal set; }
 
 
         /// <summary>
-        /// Fügt eine enthaltene Steuer hinzu.
+        /// Adds an included tax.
         /// </summary>
-        /// <param name="tax">Enthaltene Steuer</param>
-        /// <returns>Hinzugefügte Steuer</returns>
+        /// <param name="tax">Included tax</param>
+        /// <returns>The added tax</returns>
         public Tax AddIncludedTradeTax(Tax tax)
         {
             if (tax == null)
@@ -65,11 +65,11 @@ namespace s2industries.ZUGFeRD
 
 
         /// <summary>
-        /// Legt die Referenz auf die zugehörige Vorauszahlungsrechnung an oder aktualisiert sie.
+        /// Creates the reference to the associated advance payment invoice or updates it.
         /// </summary>
-        /// <param name="id">Rechnungsnummer</param>
-        /// <param name="issueDateTime">Rechnungsdatum</param>
-        /// <param name="typeCode">Rechnungstyp</param>
+        /// <param name="id">Invoice number</param>
+        /// <param name="issueDateTime">Invoice date</param>
+        /// <param name="typeCode">Invoice type</param>
         public void SetInvoiceReferencedDocument(string id, DateTime? issueDateTime = null, InvoiceType? typeCode = null)
         {
             if (InvoiceSpecifiedReferencedDocument == null)

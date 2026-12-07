@@ -82,7 +82,7 @@ namespace s2industries.ZUGFeRD.PDF
                 bytes = flate.Decode(stream.Value, new PdfSharp.Pdf.Filters.FilterParms(null));
             }
 
-            // UTF-8 BOM sauber entfernen
+            // Cleanly remove UTF-8 BOM
             if (bytes.Length >= 3 &&
                 bytes[0] == 0xEF &&
                 bytes[1] == 0xBB &&

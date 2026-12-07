@@ -38,7 +38,7 @@ namespace s2industries.ZUGFeRD
             FieldInfo field = value.GetType().GetField(value.ToString());
             if (field != null)
             {
-                // Prüft, ob das EnumStringValueAttribute gesetzt ist
+                // Checks whether the EnumStringValueAttribute is set
                 var attribute = field.GetCustomAttribute<EnumStringValueAttribute>();
                 if (attribute != null)
                 {

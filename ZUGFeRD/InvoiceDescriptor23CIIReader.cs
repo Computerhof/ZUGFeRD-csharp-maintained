@@ -161,10 +161,10 @@ namespace s2industries.ZUGFeRD
                 };
             }
 
-            // TODO: SalesAgentTradeParty, Detaillierte Informationen über den Handelsvertreter, BG-X-49
-            // TODO: BuyerTaxRepresentativeTradeParty Detaillierte Informationen über den Steuerbevollmächtigten des Käufers, BG-X-54
+            // TODO: SalesAgentTradeParty, detailed information about the sales agent, BG-X-49
+            // TODO: BuyerTaxRepresentativeTradeParty detailed information about the buyer's tax representative, BG-X-54
 
-            // SellerTaxRepresentativeTradeParty STEUERBEVOLLMÄCHTIGTER DES VERKÄUFERS, BG-11
+            // SellerTaxRepresentativeTradeParty SELLER'S TAX REPRESENTATIVE, BG-11
             retval.SellerTaxRepresentative = _nodeAsParty(doc.DocumentElement, "//ram:ApplicableHeaderTradeAgreement/ram:SellerTaxRepresentativeTradeParty", nsmgr);
 
             foreach (XmlNode node in doc.SelectNodes("//ram:ApplicableHeaderTradeAgreement/ram:SellerTaxRepresentativeTradeParty/ram:SpecifiedTaxRegistration", nsmgr))
@@ -175,7 +175,7 @@ namespace s2industries.ZUGFeRD
                 retval.AddSellerTaxRepresentativeTaxRegistration(id, EnumExtensions.StringToEnum<TaxRegistrationSchemeID>(schemeID));
             }
 
-            // TODO: ProductEndUserTradeParty Detailinformationen zum abweichenden Endverbraucher, BG-X-18
+            // TODO: ProductEndUserTradeParty detailed information about the deviating end user, BG-X-18
 
             var deliveryCodeStr = XmlUtils.NodeAsString(doc.DocumentElement, "//ram:ApplicableHeaderTradeAgreement/ram:ApplicableTradeDeliveryTerms/ram:DeliveryTypeCode", nsmgr);
             if (!string.IsNullOrWhiteSpace(deliveryCodeStr))
@@ -254,7 +254,7 @@ namespace s2industries.ZUGFeRD
 
             if (deliveryNoteDate.HasValue || !String.IsNullOrWhiteSpace(deliveryNoteID))
             {
-                // TODO: LineID, Lieferscheinposition, BT-X-93
+                // TODO: LineID, delivery note line, BT-X-93
                 retval.DeliveryNoteReferencedDocument = new DeliveryNoteReferencedDocument()
                 {
                     ID = deliveryNoteID,
@@ -493,7 +493,7 @@ namespace s2industries.ZUGFeRD
                 );
             }
 
-            // BG-X-45 ist eine eigenständige Aufschlüsselung und nicht mit BT-113 gleichzusetzen.
+            // BG-X-45 is a separate breakdown and must not be equated with BT-113.
             foreach (XmlNode node in doc.SelectNodes("//ram:ApplicableHeaderTradeSettlement/ram:SpecifiedAdvancePayment", nsmgr))
             {
                 decimal? paidAmount = XmlUtils.NodeAsDecimal(node, "./ram:PaidAmount", nsmgr);
@@ -597,7 +597,7 @@ namespace s2industries.ZUGFeRD
             List<string> validURIs = new List<string>()
                 {
                     "urn:cen.eu:en16931:2017#conformant#urn:factur-x.eu:1p0:extended", // Factur-X 1.03 EXTENDED
-                    "urn:cen.eu:en16931:2017",  // Profil EN 16931 (COMFORT)
+                    "urn:cen.eu:en16931:2017",  // Profile EN 16931 (COMFORT)
                     "urn:cen.eu:en16931:2017#compliant#urn:factur-x.eu:1p0:basic", // BASIC
                     "urn:factur-x.eu:1p0:basicwl", // BASIC WL
                     "urn:factur-x.eu:1p0:minimum", // MINIMUM
@@ -771,7 +771,7 @@ namespace s2industries.ZUGFeRD
                 XmlNode specifiedTradeSettlementLineMonetarySummationNode = tradeLineItem.SelectSingleNode(".//ram:SpecifiedLineTradeSettlement/ram:SpecifiedTradeSettlementLineMonetarySummation", nsmgr);
                 if (specifiedTradeSettlementLineMonetarySummationNode != null)
                 {
-                    // Der Reader erhält vorhandene Daten unabhängig von der späteren Profilvalidierung.
+                    // The reader retains existing data independently of the later profile validation.
                     item.TotalAllowanceChargeAmount = XmlUtils.NodeAsDecimal(specifiedTradeSettlementLineMonetarySummationNode, "./ram:TotalAllowanceChargeAmount", nsmgr);
                 }
 
@@ -839,7 +839,7 @@ namespace s2industries.ZUGFeRD
 
             if (!item.UnitCode.HasValue)
             {
-                // UnitCode alternativ aus BilledQuantity extrahieren
+                // Alternatively extract UnitCode from BilledQuantity
                 item.UnitCode = EnumExtensions.StringToNullableEnum<QuantityCodes>(XmlUtils.NodeAsString(tradeLineItem, ".//ram:BilledQuantity/@unitCode", nsmgr));
             }
 

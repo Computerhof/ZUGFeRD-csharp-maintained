@@ -24,12 +24,11 @@ namespace s2industries.ZUGFeRD
 {
     /// <summary>
     /// Delivery term codes according to UNTDID 4053 + INCOTERMS code lists
-	/// Lieferbedingung (Code), BT-X-145
+	/// Delivery term (code), BT-X-145
     /// </summary>
 	public enum TradeDeliveryTermCodes
 	{
 		/// <summary>
-		/// Lieferung durch den Lieferanten organisiert
 		/// Delivery arranged by the supplier
 		///
 		/// Indicates that the supplier will arrange delivery of the goods.
@@ -38,7 +37,6 @@ namespace s2industries.ZUGFeRD
 		_1,
 
 		/// <summary>
-		/// Lieferung durch Logistikdienstleister organisiert
 		/// Delivery arranged by logistic service provider
 		///
 		/// Code indicating that the logistic service provider has
@@ -49,77 +47,77 @@ namespace s2industries.ZUGFeRD
 
         /// <summary>
         /// CFR
-        /// Kosten und Fracht
+        /// Cost and Freight
         /// </summary>
         [EnumStringValue("CFR")]
         CFR,
 
         /// <summary>
         /// CIF
-        /// Kosten, Versicherung und Fracht
+        /// Cost, Insurance and Freight
         /// </summary>
         [EnumStringValue("CIF")]
         CIF,
 
         /// <summary>
         /// CIP
-        /// Transport und Versicherung bezahlt nach (benannten Bestimmungsort einfügen)
+        /// Carriage and Insurance Paid to (insert named place of destination)
         /// </summary>
         [EnumStringValue("CIP")]
         CIP,
 
         /// <summary>
         /// CPT
-        /// Frachtfrei nach (benannten Bestimmungsort einfügen)
+        /// Carriage Paid To (insert named place of destination)
         /// </summary>
         [EnumStringValue("CPT")]
         CPT,
 
         /// <summary>
         /// DAP
-        /// Geliefert am Ort (benannten Bestimmungsort einfügen)
+        /// Delivered at Place (insert named place of destination)
         /// </summary>
         [EnumStringValue("DAP")]
         DAP,
 
         /// <summary>
         /// DDP
-        /// Geliefert verzollt (benannten Bestimmungsort einfügen)
+        /// Delivered Duty Paid (insert named place of destination)
         /// </summary>
         [EnumStringValue("DDP")]
         DDP,
 
         /// <summary>
         /// DPU
-        /// Geliefert am Ort der Entladung (benannten Ort der Entladung einfügen)
+        /// Delivered at Place Unloaded (insert named place of unloading)
         /// </summary>
         [EnumStringValue("DPU")]
         DPU,
 
         /// <summary>
         /// EXW
-        /// Ab Werk (benannten Ort der Lieferung einfügen)
+        /// Ex Works (insert named place of delivery)
         /// </summary>
         [EnumStringValue("EXW")]
         EXW,
 
         /// <summary>
         /// FAS
-        /// Frei Längsseite Schiff (benannten Verschiffungshafen einfügen)
+        /// Free Alongside Ship (insert named port of shipment)
         /// </summary>
         [EnumStringValue("FAS")]
         FAS,
 
         /// <summary>
         /// FCA
-        /// Frei Frachtführer (benannten Ort der Zustellung einfügen)
+        /// Free Carrier (insert named place of delivery)
         /// </summary>
         [EnumStringValue("FCA")]
         FCA,
 
         /// <summary>
         /// FOB
-        /// Frei an Bord (benannten Verschiffungshafen einfügen)
+        /// Free on Board (insert named port of shipment)
         /// </summary>
         [EnumStringValue("FOB")]
         FOB
