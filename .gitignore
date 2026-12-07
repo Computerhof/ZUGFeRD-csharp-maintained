@@ -341,3 +341,6 @@ documentation/xRechnung/XRechnung 2.3.1/Schematron/generated/ubl-inv-br-de-20-pa
 /ZUGFeRD.Excel.Test/Appsettings.json
 .agent-out/
 __pycache__/
+
+# Local working checklist, not part of the repository
+TASKS.md
