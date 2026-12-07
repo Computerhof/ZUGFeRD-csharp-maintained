@@ -6,6 +6,20 @@ only in `Directory.Build.props`. Releases are Git tags `vX.Y.Z`. History of the 
 
 ## [Unreleased]
 
+### Changed
+- **CII address lines follow EN 16931** (ZUGFeRD 1.0, 2.0 and 2.3/Factur-X): `LineOne` is the street (`Party.Street`,
+  BT-35/BT-50/...), `LineTwo` the additional line (`Party.Street2`, BT-36/BT-51/...). Before, `Street2` (or
+  `ContactName`) was written to `LineOne` and the street to `LineTwo`, and reading did the reverse; UBL read and
+  written as CII therefore had the lines swapped. `ContactName` is still written to `LineTwo` when `Street2` is empty,
+  but reading puts `LineTwo` into `Street2` and no longer into `ContactName`. Code that swapped the lines itself must
+  stop doing so. (#7)
+- UBL writer: `cbc:ProfileID` takes `InvoiceDescriptor.BusinessProcess` when set (default unchanged), one
+  `cac:BillingReference` is written per preceding invoice (before: only the first), and `cbc:CustomizationID` declares
+  the XRechnung extension when sub-invoice lines are written. (#19)
+
+### Added
+- `TradeLineItem.SetLineStatusReason()` sets the line subtype (BT-X-8) without a line status code. (#19)
+
 ## [18.1.1] - 2026-12-07
 
 ### Added
