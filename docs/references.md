@@ -6,7 +6,7 @@ If you like to dig into the structure, you find cure here:
 
 
 
-* FacturX: http://doc.factoorsharp.com/
+* ZUGFeRD / Factur-X: https://www.ferd-net.de/
 
 * UBL: https://docs.peppol.eu/poacc/billing/3.0/syntax/ubl-invoice/
 
