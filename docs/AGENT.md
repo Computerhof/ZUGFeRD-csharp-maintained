@@ -76,7 +76,8 @@ gemessen). Ohne Änderungen wird das Modell nicht aufgerufen. Actions-Minuten si
 ## Einrichtung
 
 1. Actions-Secret **`ANTHROPIC_API_KEY`** anlegen (Settings → Secrets and variables → Actions). Der Schlüssel taucht
-   nie in Logs oder Issues auf; bei Fehlern wird nur die Fehlerklasse gemeldet (z. B. `AuthenticationError`).
+   nie in Logs oder Issues auf; bei Fehlern wird nur die Fehlerklasse gemeldet (z. B. `AuthenticationError`; `SecretFehlt`, wenn das Secret nicht
+   angelegt ist).
 2. Erster Lauf von Hand: `gh workflow run monatspruefung.yml --ref main`.
 
 ## Abschalten
@@ -85,6 +86,9 @@ gemessen). Ohne Änderungen wird das Modell nicht aufgerufen. Actions-Minuten si
 - Endgültig: Workflow-Datei per PR löschen und das Secret `ANTHROPIC_API_KEY` entfernen.
 - GitHub schaltet geplante Workflows in öffentlichen Repos nach **60 Tagen ohne Aktivität im Repo** selbst ab und
   schickt vorher eine Mail. Dann reicht `gh workflow enable monatspruefung.yml`.
+- Der Zeitplan löst in diesem Fork ohne Freischaltung aus, aber nicht pünktlich: der erste Lauf (Termin 03.12.2026,
+  04:23 UTC) startete am 04.12.2026 um 05:21 UTC. GitHub verschiebt geplante Läufe bei Last; ein Tag Verzug ist kein
+  Fehler.
 
 ## Tests
 

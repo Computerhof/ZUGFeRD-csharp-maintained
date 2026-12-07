@@ -11,6 +11,7 @@ only in `Directory.Build.props`. Releases are Git tags `vX.Y.Z`. History of the 
   published nothing) and can publish an existing tag again by manual start.
 - README describes the fork itself; the original's end-of-maintenance notice, advertising for its commercial
   successor and the funding links are removed (attribution stays in `NOTICE` and `LICENSE.txt`).
+- Monthly check: a missing `ANTHROPIC_API_KEY` secret is reported as `SecretFehlt` instead of a bare `TypeError`.
 
 ## [18.1.0] - 2026-11-20
 
