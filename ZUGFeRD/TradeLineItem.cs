@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Licensed to the Apache Software Foundation (ASF) under one
  * or more contributor license agreements.  See the NOTICE file
  * distributed with this work for additional information
@@ -630,6 +630,16 @@ namespace s2industries.ZUGFeRD
             return this;
         }
 
+
+        /// <summary>
+        /// Sets the line subtype (BT-X-8) independently of the line status code.
+        /// Available in the Extended profile.
+        /// </summary>
+        public TradeLineItem SetLineStatusReason(LineStatusReasonCodes? lineStatusReasonCode)
+        {
+            this.AssociatedDocument.LineStatusReasonCode = lineStatusReasonCode;
+            return this;
+        }
 
         /// <summary>
         /// Sets the delivery note reference information for this trade line item. BG-X-83

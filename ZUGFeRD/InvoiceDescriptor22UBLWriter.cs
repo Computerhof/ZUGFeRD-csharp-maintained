@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Licensed to the Apache Software Foundation (ASF) under one
  * or more contributor license agreements.  See the NOTICE file
  * distributed with this work for additional information
@@ -89,8 +89,22 @@ namespace s2industries.ZUGFeRD
             #endregion
 
 
-            _Writer.WriteElementString("cbc", "CustomizationID", "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0");
-            _Writer.WriteElementString("cbc", "ProfileID", "urn:fdc:peppol.eu:2017:poacc:billing:01:1.0");
+            const string xRechnungCustomizationId = "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0";
+            const string extensionSuffix = "#conformant#urn:xeinkauf.de:kosit:extension:xrechnung_3.0";
+            var tradeLineItems = this._Descriptor.GetTradeLineItems();
+            var rootLineIds = new HashSet<string>(tradeLineItems
+                .Where(line => String.IsNullOrEmpty(line.AssociatedDocument.ParentLineID))
+                .Select(line => line.AssociatedDocument.LineID), StringComparer.Ordinal);
+            bool writesSubInvoiceLines = isInvoice && tradeLineItems.Any(line =>
+                !String.IsNullOrWhiteSpace(line.AssociatedDocument.ParentLineID) &&
+                rootLineIds.Contains(line.AssociatedDocument.ParentLineID));
+
+            _Writer.WriteElementString("cbc", "CustomizationID", writesSubInvoiceLines
+                ? xRechnungCustomizationId + extensionSuffix
+                : xRechnungCustomizationId);
+            _Writer.WriteElementString("cbc", "ProfileID", String.IsNullOrWhiteSpace(this._Descriptor.BusinessProcess)
+                ? "urn:fdc:peppol.eu:2017:poacc:billing:01:1.0"
+                : this._Descriptor.BusinessProcess);
 
             _Writer.WriteElementString("cbc", "ID", this._Descriptor.InvoiceNo); //Rechnungsnummer
 
@@ -183,21 +197,17 @@ namespace s2industries.ZUGFeRD
                 _Writer.WriteEndElement(); // !OrderReference
             }
 
-            // BillingReference
-            if (this._Descriptor.GetInvoiceReferencedDocuments().Count > 0)
+            // BG-3 permits one BillingReference per preceding invoice.
+            foreach (InvoiceReferencedDocument invoiceReferencedDocument in this._Descriptor.GetInvoiceReferencedDocuments())
             {
                 _Writer.WriteStartElement("cac", "BillingReference");
-                foreach (InvoiceReferencedDocument invoiceReferencedDocument in this._Descriptor.GetInvoiceReferencedDocuments())
+                _Writer.WriteStartElement("cac", "InvoiceDocumentReference", Profile.Extended | Profile.XRechnung1 | Profile.XRechnung);
+                _Writer.WriteOptionalElementString("cbc", "ID", invoiceReferencedDocument.ID);
+                if (invoiceReferencedDocument.IssueDateTime.HasValue)
                 {
-                    _Writer.WriteStartElement("cac", "InvoiceDocumentReference", Profile.Extended | Profile.XRechnung1 | Profile.XRechnung);
-                    _Writer.WriteOptionalElementString("cbc", "ID", invoiceReferencedDocument.ID);
-                    if (invoiceReferencedDocument.IssueDateTime.HasValue)
-                    {
-                        _Writer.WriteElementString("cbc", "IssueDate", _formatDate(invoiceReferencedDocument.IssueDateTime.Value, false, true));
-                    }
-                    _Writer.WriteEndElement(); // !cac:InvoiceDocumentReference
-                    break; // only one reference allowed in UBL
+                    _Writer.WriteElementString("cbc", "IssueDate", _formatDate(invoiceReferencedDocument.IssueDateTime.Value, false, true));
                 }
+                _Writer.WriteEndElement(); // !cac:InvoiceDocumentReference
                 _Writer.WriteEndElement(); // !cac:BillingReference
             }
 
