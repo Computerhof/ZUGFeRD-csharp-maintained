@@ -104,7 +104,8 @@ def main() -> int:
                     f"- Fehlerklasse: `{error.get('class', 'unbekannt')}`"
                     + (f" (HTTP {error['status']})" if error.get("status") else "") + "\n"
                     f"- Lauf: {run_url()}\n\n"
-                    "Typische Ursachen: Secret `ANTHROPIC_API_KEY` fehlt oder ist ungültig (`AuthenticationError`), "
+                    "Typische Ursachen: Secret `ANTHROPIC_API_KEY` nicht angelegt (`SecretFehlt`) oder ungültig "
+                    "(`AuthenticationError`), "
                     "Guthaben/Limit erschöpft (`RateLimitError`, `PermissionDeniedError`), Quelle nicht erreichbar.")
             create_issue(f"Monatsprüfung {month} fehlgeschlagen", body)
             return 0

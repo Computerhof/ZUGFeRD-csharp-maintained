@@ -76,6 +76,33 @@ class DiffTests(unittest.TestCase):
         self.assertEqual(collect.diff({"a": [1, 2]}, {"a": [1, 2]}), [])
 
 
+class ApiKeyTests(unittest.TestCase):
+    def test_missing_or_empty_secret_is_named(self):
+        for value in (None, "", "  "):
+            saved = os.environ.pop("ANTHROPIC_API_KEY", None)
+            try:
+                if value is not None:
+                    os.environ["ANTHROPIC_API_KEY"] = value
+                with self.assertRaises(RuntimeError) as raised:
+                    assess.require_api_key()
+                self.assertEqual(raised.exception.args[0], "SecretFehlt")
+            finally:
+                os.environ.pop("ANTHROPIC_API_KEY", None)
+                if saved is not None:
+                    os.environ["ANTHROPIC_API_KEY"] = saved
+
+    def test_present_secret_passes(self):
+        saved = os.environ.get("ANTHROPIC_API_KEY")
+        os.environ["ANTHROPIC_API_KEY"] = "x"
+        try:
+            assess.require_api_key()
+        finally:
+            if saved is None:
+                os.environ.pop("ANTHROPIC_API_KEY")
+            else:
+                os.environ["ANTHROPIC_API_KEY"] = saved
+
+
 class ModelReportTests(unittest.TestCase):
     @staticmethod
     def m(id_, line, day, lifecycle="active", retires=None):

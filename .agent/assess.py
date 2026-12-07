@@ -125,10 +125,17 @@ def unchanged_text(previous: dict) -> str:
             f"## Auffälligkeiten\nkeine (Vergleich mit {previous['source']})")
 
 
+def require_api_key() -> None:
+    """A missing secret arrives as an empty variable; the SDK would only fail later with a bare TypeError."""
+    if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
+        raise RuntimeError("SecretFehlt")
+
+
 def main() -> int:
     snapshot, previous = read_json("snapshot.json"), read_json("previous.json")
     changes, untrusted = read_json("changes.json"), read_json("untrusted.json")
     try:
+        require_api_key()
         import anthropic  # installed only in the workflow step that needs it
 
         client = anthropic.Anthropic(max_retries=3, timeout=600)

@@ -76,7 +76,8 @@ gemessen). Ohne Änderungen wird das Modell nicht aufgerufen. Actions-Minuten si
 ## Einrichtung
 
 1. Actions-Secret **`ANTHROPIC_API_KEY`** anlegen (Settings → Secrets and variables → Actions). Der Schlüssel taucht
-   nie in Logs oder Issues auf; bei Fehlern wird nur die Fehlerklasse gemeldet (z. B. `AuthenticationError`).
+   nie in Logs oder Issues auf; bei Fehlern wird nur die Fehlerklasse gemeldet (z. B. `AuthenticationError`; `SecretFehlt`, wenn das Secret nicht
+   angelegt ist).
 2. Erster Lauf von Hand: `gh workflow run monatspruefung.yml --ref main`.
 
 ## Abschalten
