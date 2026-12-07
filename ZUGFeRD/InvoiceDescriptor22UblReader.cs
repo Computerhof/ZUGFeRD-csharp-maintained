@@ -38,7 +38,7 @@ namespace s2industries.ZUGFeRD
         /// </summary>
         /// <param name="stream"></param>
         /// <returns>The parsed ZUGFeRD invoice</returns>
-        /// <remarks>BT-110 wird bei fehlender Währungszuordnung nur aus einer strukturell eindeutigen Kopfgruppe gelesen (R053).</remarks>
+        /// <remarks>If no currency assignment is present, BT-110 is read only from a structurally unambiguous header group (R053).</remarks>
         public override InvoiceDescriptor Load(Stream stream)
         {
             if (!stream.CanRead)
@@ -285,13 +285,13 @@ namespace s2industries.ZUGFeRD
             retval.Payee = _nodeAsParty(doc.DocumentElement, "//cac:PayeeParty", nsmgr);
 
             retval.PaymentReference = XmlUtils.NodeAsString(doc.DocumentElement, "//cac:PaymentMeans/cbc:PaymentID", nsmgr);
-            // Der öffentliche Enum-Standard AED ist kein Präsenznachweis für BT-5.
-            // Für die Summenzuordnung zählt nur eine tatsächlich gelesene Dokumentwährung.
+            // The public enum default AED is no proof that BT-5 was present.
+            // For the totals assignment, only a document currency that was actually read counts.
             CurrencyCodes? documentCurrency = EnumExtensions.StringToNullableEnum<CurrencyCodes>(
                 XmlUtils.NodeAsString(doc.DocumentElement, "/*/cbc:DocumentCurrencyCode", nsmgr));
             retval.Currency = documentCurrency.GetValueOrDefault();
 
-            // BT-6: AED ist ein gültiger Code, kein Ersatz für eine fehlende Angabe.
+            // BT-6: AED is a valid code, not a substitute for a missing value.
             retval.TaxCurrency = EnumExtensions.StringToNullableEnum<CurrencyCodes>(
                 XmlUtils.NodeAsString(doc.DocumentElement, "/*/cbc:TaxCurrencyCode", nsmgr));
 
@@ -425,8 +425,8 @@ namespace s2industries.ZUGFeRD
             }
             if (!retval.TaxTotalAmount.HasValue)
             {
-                // R053 kennzeichnet BT-110 durch die eine Kopfgruppe mit Steueraufschlüsselung.
-                // Nur eindeutig zuordenbare Beträge tolerieren; nie das erste BT-111 oder Positionssteuern übernehmen.
+                // R053 identifies BT-110 by the one header group with a tax breakdown.
+                // Tolerate only unambiguously attributable amounts; never take over the first BT-111 or line-level taxes.
                 XmlNodeList taxTotalAmounts = doc.DocumentElement.SelectNodes("/*/cac:TaxTotal[cac:TaxSubtotal]/cbc:TaxAmount", nsmgr);
                 if (taxTotalAmounts?.Count == 1)
                 {
@@ -758,7 +758,7 @@ namespace s2industries.ZUGFeRD
 
             if (!item.UnitCode.HasValue)
             {
-                // UnitCode alternativ aus InvoicedQuantity oder CreditedQuantity extrahieren
+                // Alternatively extract UnitCode from InvoicedQuantity or CreditedQuantity
                 item.UnitCode = EnumExtensions.StringToNullableEnum<QuantityCodes>(XmlUtils.NodeAsString(tradeLineItem, ".//cbc:InvoicedQuantity/@unitCode", nsmgr))
                     ?? EnumExtensions.StringToNullableEnum<QuantityCodes>(XmlUtils.NodeAsString(tradeLineItem, ".//cbc:CreditedQuantity/@unitCode", nsmgr));
             }

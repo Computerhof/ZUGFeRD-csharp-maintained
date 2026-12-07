@@ -57,7 +57,7 @@ namespace s2industries.ZUGFeRD
         /// <param name="stream">The target stream for saving the invoice</param>
         /// <param name="format">Format of the target file</param>
         /// <param name="options">Optional `InvoiceFormatOptions` for custom formatting of invoice file</param>
-        /// <remarks>BR-53: BT-6 und BT-111 verwenden dieselbe Ausgabebedingung.</remarks>
+        /// <remarks>BR-53: BT-6 and BT-111 use the same output condition.</remarks>
         public override void Save(InvoiceDescriptor descriptor, Stream stream, ZUGFeRDFormats format = ZUGFeRDFormats.CII, InvoiceFormatOptions options = null)
         {
             if (!stream.CanWrite || !stream.CanSeek)
@@ -115,7 +115,7 @@ namespace s2industries.ZUGFeRD
             _Writer.WriteStartElement("rsm", "ExchangedDocument");
             _Writer.WriteElementString("ram", "ID", this._Descriptor.InvoiceNo);
             _Writer.WriteOptionalElementString("ram", "Name", this._Descriptor.Name, Profile.Extended);
-            _Writer.WriteElementString("ram", "TypeCode", String.Format("{0}", EnumExtensions.EnumToString<InvoiceType>(this._Descriptor.Type))); //Code für den Rechnungstyp
+            _Writer.WriteElementString("ram", "TypeCode", String.Format("{0}", EnumExtensions.EnumToString<InvoiceType>(this._Descriptor.Type))); //Code for the invoice type
 
             if (this._Descriptor.InvoiceDate.HasValue)
             {
@@ -158,7 +158,7 @@ namespace s2industries.ZUGFeRD
                     _Writer.WriteEndElement(); // ram:AssociatedDocumentLineDocument
                 }
 
-                // handelt es sich um einen Kommentar?
+                // is this a comment?
                 if ((tradeLineItem.AssociatedDocument?.Notes.Count > 0) && (tradeLineItem.BilledQuantity == 0) && (String.IsNullOrWhiteSpace(tradeLineItem.Description)))
                 {
                     _Writer.WriteEndElement(); // !ram:IncludedSupplyChainTradeLineItemComment
@@ -322,7 +322,7 @@ namespace s2industries.ZUGFeRD
                         _writeOptionalAdaptiveAmount(_Writer, "ram", "ActualAmount", tradeAllowanceCharge.ActualAmount, 2, 4, forceCurrency: false); // BT-147
 
                         _Writer.WriteOptionalElementString("ram", "Reason", tradeAllowanceCharge.Reason, Profile.Comfort | Profile.Extended);
-                        // "ReasonCode" nicht im 2.0 Standard!
+                        // "ReasonCode" is not part of the 2.0 standard!
 
                         _Writer.WriteEndElement(); // !AppliedTradeAllowanceCharge
                     }
@@ -573,7 +573,7 @@ namespace s2industries.ZUGFeRD
             _Writer.WriteEndElement(); // !ApplicableHeaderTradeAgreement
 
             _WriteComment(_Writer, options, InvoiceCommentConstants.ApplicableHeaderTradeDeliveryComment);
-            _Writer.WriteStartElement("ram", "ApplicableHeaderTradeDelivery"); // Pflichteintrag
+            _Writer.WriteStartElement("ram", "ApplicableHeaderTradeDelivery"); // Mandatory entry
 
             //RelatedSupplyChainConsignment --> SpecifiedLogisticsTransportMovement --> ModeCode // Only in extended profile
             if (this._Descriptor.TransportMode != null)
@@ -672,8 +672,8 @@ namespace s2industries.ZUGFeRD
 
             //   3. TaxCurrencyCode (optional)
             //   BT-6
-            // BR-53 verlangt BT-111 zu BT-6; R005 verlangt eine von BT-5 abweichende Währung.
-            // Die gemeinsame Bedingung verhindert BT-6 ohne tatsächlich ausgegebenen Betrag.
+            // BR-53 requires BT-111 for BT-6; R005 requires a currency that differs from BT-5.
+            // The combined condition prevents BT-6 without an amount actually being written.
             bool writeAccountingCurrency = this._Descriptor.TaxCurrency.HasValue &&
                 this._Descriptor.TaxCurrency.Value != this._Descriptor.Currency &&
                 this._Descriptor.TaxTotalAmountInAccountingCurrency.HasValue;
@@ -788,7 +788,7 @@ namespace s2industries.ZUGFeRD
              * @todo add writer for this:
              * <SpecifiedTradeSettlementPaymentMeans>
             * <TypeCode>42</TypeCode>
-          * 	<Information>Überweisung</Information>
+          * 	<Information>Bank transfer</Information>
            * <PayeePartyCreditorFinancialAccount>
           * 		<IBANID>DE08700901001234567890</IBANID>
           * 		<ProprietaryID>1234567890</ProprietaryID>
@@ -796,7 +796,7 @@ namespace s2industries.ZUGFeRD
           * 	<PayeeSpecifiedCreditorFinancialInstitution>
           * 		<BICID>GENODEF1M04</BICID>
           * 		<GermanBankleitzahlID>70090100</GermanBankleitzahlID>
-          * 		<Name>Hausbank München</Name>
+          * 		<Name>House bank Munich</Name>
           * 	</PayeeSpecifiedCreditorFinancialInstitution>
           * </SpecifiedTradeSettlementPaymentMeans>
              */
@@ -999,7 +999,7 @@ namespace s2industries.ZUGFeRD
             _writeOptionalAmount(_Writer, "ram", "TaxBasisTotalAmount", this._Descriptor.TaxBasisAmount);
             _writeOptionalAmount(_Writer, "ram", "TaxTotalAmount", this._Descriptor.TaxTotalAmount, forceCurrency: true);
 
-            // BT-111: Steuerbetrag in der von BT-5 abweichenden Buchungswährung BT-6.
+            // BT-111: Tax amount in the accounting currency BT-6, which differs from BT-5.
             if (writeAccountingCurrency)
             {
                 _Writer.WriteStartElement("ram", "TaxTotalAmount");
@@ -1008,7 +1008,7 @@ namespace s2industries.ZUGFeRD
                 _Writer.WriteEndElement(); // !ram:TaxTotalAmount
             }
 
-            _writeOptionalAmount(_Writer, "ram", "RoundingAmount", this._Descriptor.RoundingAmount, profile: Profile.Comfort | Profile.Extended);  // RoundingAmount  //Rundungsbetrag
+            _writeOptionalAmount(_Writer, "ram", "RoundingAmount", this._Descriptor.RoundingAmount, profile: Profile.Comfort | Profile.Extended);  // RoundingAmount  //Rounding amount
             _writeOptionalAmount(_Writer, "ram", "GrandTotalAmount", this._Descriptor.GrandTotalAmount);
 
             if (this._Descriptor.TotalPrepaidAmount.HasValue)

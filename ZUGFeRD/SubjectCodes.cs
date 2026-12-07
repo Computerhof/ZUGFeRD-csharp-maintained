@@ -45,25 +45,21 @@ namespace s2industries.ZUGFeRD
 
         /// <summary>
         /// General information
-        ///
-        /// Generelle Informationen
         /// </summary>
-        /// Generelle Informationen zu diesem Kauf
+        /// General information about this purchase
         AAI,
 
         /// <summary>
-        /// Zusätzliche Konditionen zu diesem Kauf
+        /// Additional terms for this purchase
         ///
-        /// Angaben zum Eigentumsvorbehalt
+        /// Information on retention of title
         /// </summary>
         AAJ,
 
         /// <summary>
         /// Price conditions
-        /// 
-        /// Preiskonditionen
         ///
-        /// Angaben zu Entgeltminderungen
+        /// Information on price reductions
         /// </summary>
         AAK,
 
@@ -75,10 +71,8 @@ namespace s2industries.ZUGFeRD
 
         /// <summary>
         /// Accounting information
-        ///
-        /// Buchhaltungsinformationen
         /// </summary>
-        /// Informationen für die Buchaltung zu diesem Kauf
+        /// Accounting information for this purchase
         ABN,
 
         /// <summary>
@@ -89,10 +83,8 @@ namespace s2industries.ZUGFeRD
 
         /// <summary>
         /// Additional information
-        ///
-        /// Zusätzliche Angaben
         /// </summary>
-        /// Zusaätzliche Angaben zu diesem Kauf
+        /// Additional information about this purchase
         ACB,
 
         /// <summary>
@@ -153,31 +145,25 @@ namespace s2industries.ZUGFeRD
         /// <summary>
         /// Payment information
         ///
-        /// Zahlungsinformation
-        ///
-        /// Bekanntgabe der Abtretung der
-        /// Forderung (Zession)
+        /// Notice of assignment of the
+        /// receivable (cession)
         /// </summary>
         PMT,
 
         /// <summary>
         /// Price calculation formula
         ///
-        /// Preiskalkulationsschema
-        ///
-        /// Zum Beispiel Angabe Zählerstand,
-        /// Zähler etc. oder andere Hinweise
-        /// bezüglich Abrechnung.
+        /// For example, specification of meter reading,
+        /// meter etc. or other notes
+        /// regarding billing.
         /// </summary>
         PRF,
 
         /// <summary>
         /// Regulatory information
         ///
-        /// Regulatorische Informationen
-        ///
-        /// Angaben zum leistenden Unternehmen
-        /// (Angabe Geschäftsführer, HR-Nummer
+        /// Information on the performing company
+        /// (managing director, commercial register number
         /// etc.)
         /// </summary>
         REG,
@@ -191,7 +177,7 @@ namespace s2industries.ZUGFeRD
         /// <summary>
         /// Tax declaration
         ///
-        /// Grund der Steuerbefreiung
+        /// Reason for tax exemption
         /// </summary>
         TXD,
 

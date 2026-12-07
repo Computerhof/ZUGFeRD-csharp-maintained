@@ -32,7 +32,7 @@ namespace s2industries.ZUGFeRD
         private readonly Profile ALL_PROFILES = Profile.Minimum | Profile.BasicWL | Profile.Basic | Profile.Comfort | Profile.Extended | Profile.XRechnung1 | Profile.XRechnung;
 
         /// <summary>
-        /// Schreibt UBL; BR-53 und R054 koppeln BT-6 an die tatsächliche BT-111-Ausgabe.
+        /// Writes UBL; BR-53 and R054 tie BT-6 to the BT-111 output that is actually written.
         /// </summary>
         public override void Save(InvoiceDescriptor descriptor, Stream stream, ZUGFeRDFormats format = ZUGFeRDFormats.UBL, InvoiceFormatOptions options = null)
         {
@@ -106,7 +106,7 @@ namespace s2industries.ZUGFeRD
                 ? "urn:fdc:peppol.eu:2017:poacc:billing:01:1.0"
                 : this._Descriptor.BusinessProcess);
 
-            _Writer.WriteElementString("cbc", "ID", this._Descriptor.InvoiceNo); //Rechnungsnummer
+            _Writer.WriteElementString("cbc", "ID", this._Descriptor.InvoiceNo); //Invoice number
 
             if (this._Descriptor.InvoiceDate.HasValue)
             {
@@ -127,11 +127,11 @@ namespace s2industries.ZUGFeRD
 
             if (isInvoice)
             {
-                _Writer.WriteElementString("cbc", "InvoiceTypeCode", String.Format("{0}", EnumExtensions.EnumToString<InvoiceType>(this._Descriptor.Type))); //Code für den Rechnungstyp
+                _Writer.WriteElementString("cbc", "InvoiceTypeCode", String.Format("{0}", EnumExtensions.EnumToString<InvoiceType>(this._Descriptor.Type))); //Code for the invoice type
             }
             else
             {
-                _Writer.WriteElementString("cbc", "CreditNoteTypeCode", String.Format("{0}", EnumExtensions.EnumToString<InvoiceType>(this._Descriptor.Type))); //Code für den Rechnungstyp
+                _Writer.WriteElementString("cbc", "CreditNoteTypeCode", String.Format("{0}", EnumExtensions.EnumToString<InvoiceType>(this._Descriptor.Type))); //Code for the invoice type
             }
 
 
@@ -140,8 +140,8 @@ namespace s2industries.ZUGFeRD
             _Writer.WriteElementString("cbc", "DocumentCurrencyCode", this._Descriptor.Currency.EnumToString());
 
             //   BT-6
-            // BR-53/R054: BT-6 nur zusammen mit der tatsächlich geschriebenen BT-111-Gruppe.
-            // R005 verlangt eine andere Währung; auch die Voraussetzungen für BT-110 gehören zur Bedingung.
+            // BR-53/R054: BT-6 only together with the BT-111 group that is actually written.
+            // R005 requires a different currency; the preconditions for BT-110 are also part of the condition.
             bool writeAccountingCurrency = this._Descriptor.AnyApplicableTradeTaxes() &&
                 this._Descriptor.TaxTotalAmount.HasValue &&
                 this._Descriptor.TaxCurrency.HasValue &&
@@ -547,7 +547,7 @@ namespace s2industries.ZUGFeRD
             if (writeAccountingCurrency)
             {
                 // BT-111 uses a separate TaxTotal group without TaxSubtotal elements.
-                // BR-CO-14: Der Buchungswährungsbetrag darf nicht gegen die BT-110-Aufschlüsselung geprüft werden.
+                // BR-CO-14: The accounting currency amount must not be checked against the BT-110 breakdown.
                 _Writer.WriteStartElement("cac", "TaxTotal");
                 _Writer.WriteStartElement("cbc", "TaxAmount");
                 _Writer.WriteAttributeString("currencyID", this._Descriptor.TaxCurrency.Value.EnumToString());

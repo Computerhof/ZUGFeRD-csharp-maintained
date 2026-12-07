@@ -36,14 +36,14 @@ namespace s2industries.ZUGFeRD
         public string Information { get; set; }
 
         /// <summary>
-        /// Gläubiger-Identifikationsnummer
+        /// Creditor identification number (SEPA creditor identifier)
         /// 
         /// https://de.wikipedia.org/wiki/Gl%C3%A4ubiger-Identifikationsnummer
         /// </summary>
         public string SEPACreditorIdentifier { get; set; }
 
         /// <summary>
-        /// Mandatsreferenz
+        /// SEPA mandate reference
         /// 
         /// https://de.wikipedia.org/wiki/Mandatsreferenz
         /// </summary>

@@ -25,14 +25,14 @@ using System.Xml.Linq;
 namespace s2industries.ZUGFeRD
 {
     /// <summary>
-    /// Zu- und Abschlag
+    /// Allowance and charge
     ///
-    /// Beispiel:
+    /// Example:
     /// <SpecifiedTradeAllowanceCharge>
 	///   <ChargeIndicator>false</ChargeIndicator>
     ///      <BasisAmount currencyID="EUR">137.30</BasisAmount>
     ///      <ActualAmount>13.73</ActualAmount>
-    ///      <Reason>Sondernachlass</Reason>
+    ///      <Reason>Special discount</Reason>
     ///      <CategoryTradeTax>
     ///        <TypeCode>VAT</TypeCode>
     ///        <CategoryCode>S</CategoryCode>
@@ -45,8 +45,8 @@ namespace s2industries.ZUGFeRD
         /// <summary>
         /// Switch for discount and surcharge
         ///
-        /// false: Skonto
-        /// true: Verzug
+        /// false: Skonto (cash discount)
+        /// true: Verzug (late payment)
         ///
         /// In case of a discount (BG-27) the value of the ChargeIndicators has to be "false". In case of a surcharge (BG-28) the value of the ChargeIndicators has to be "true".
         /// </summary>

@@ -59,7 +59,7 @@ namespace s2industries.ZUGFeRD
         /// <param name="stream">The target stream for saving the invoice</param>
         /// <param name="format">Format of the target file</param>
         /// <param name="options">Optional `InvoiceFormatOptions` for custom formatting of invoice file</param>
-        /// <remarks>BR-53: BT-6 und BT-111 verwenden dieselbe Ausgabebedingung.</remarks>
+        /// <remarks>BR-53: BT-6 and BT-111 use the same output condition.</remarks>
         public override void Save(InvoiceDescriptor descriptor, Stream stream, ZUGFeRDFormats format = ZUGFeRDFormats.CII, InvoiceFormatOptions options = null)
         {
             if (!stream.CanWrite || !stream.CanSeek)
@@ -88,7 +88,7 @@ namespace s2industries.ZUGFeRD
             #endregion
 
             #region ExchangedDocumentContext
-            //Prozesssteuerung
+            //Process control
             _Writer.WriteStartElement("rsm", "ExchangedDocumentContext");
             if (this._Descriptor.IsTest)
             {
@@ -105,41 +105,41 @@ namespace s2industries.ZUGFeRD
             }
 
             _Writer.WriteStartElement("ram", "GuidelineSpecifiedDocumentContextParameter");
-            //Gruppierung der Anwendungsempfehlungsinformationen
+            //Grouping of the application recommendation information
             _Writer.WriteElementString("ram", "ID", this._Descriptor.Profile.EnumToString(ZUGFeRDVersion.Version23));
             _Writer.WriteEndElement(); // !ram:GuidelineSpecifiedDocumentContextParameter
             _Writer.WriteEndElement(); // !rsm:ExchangedDocumentContext
             #endregion
 
             #region ExchangedDocument
-            //Gruppierung der Eigenschaften, die das gesamte Dokument betreffen.
+            //Grouping of the properties that concern the entire document.
             _Writer.WriteStartElement("rsm", "ExchangedDocument");
-            _Writer.WriteElementString("ram", "ID", this._Descriptor.InvoiceNo); //Rechnungsnummer
-            _Writer.WriteOptionalElementString("ram", "Name", this._Descriptor.Name, Profile.Extended); //Dokumentenart (Freitext), ISO 15000-5:2014, Anhang B
-            _Writer.WriteElementString("ram", "TypeCode", String.Format("{0}", EnumExtensions.EnumToString<InvoiceType>(this._Descriptor.Type))); //Code für den Rechnungstyp
+            _Writer.WriteElementString("ram", "ID", this._Descriptor.InvoiceNo); //Invoice number
+            _Writer.WriteOptionalElementString("ram", "Name", this._Descriptor.Name, Profile.Extended); //Document type (free text), ISO 15000-5:2014, Annex B
+            _Writer.WriteElementString("ram", "TypeCode", String.Format("{0}", EnumExtensions.EnumToString<InvoiceType>(this._Descriptor.Type))); //Code for the invoice type
 
             if (this._Descriptor.InvoiceDate.HasValue)
             {
                 _Writer.WriteStartElement("ram", "IssueDateTime");
-                _Writer.WriteStartElement("udt", "DateTimeString");  //Rechnungsdatum
+                _Writer.WriteStartElement("udt", "DateTimeString");  //Invoice date
                 _Writer.WriteAttributeString("format", "102");
                 _Writer.WriteValue(_formatDate(this._Descriptor.InvoiceDate.Value));
                 _Writer.WriteEndElement(); // !udt:DateTimeString
                 _Writer.WriteEndElement(); // !IssueDateTime
             }
 
-            // TODO: CopyIndicator                // BT-X-3, Kopiekennzeichen, Extended
-            // TODO: LanguageID                  // BT-X-4, Sprachkennzeichen, Extended
+            // TODO: CopyIndicator                // BT-X-3, Copy indicator, Extended
+            // TODO: LanguageID                  // BT-X-4, Language indicator, Extended
 
             _writeNotes(_Writer, this._Descriptor.Notes, ALL_PROFILES ^ Profile.Minimum); // BG-1, BT-X-5, BT-22, BT-21
 
-            // TODO: EffectiveSpecifiedPeriod    // BT-X-6, Vertragliches Fälligkeitsdatum der Rechnung, Extended
+            // TODO: EffectiveSpecifiedPeriod    // BT-X-6, Contractual due date of the invoice, Extended
 
             _Writer.WriteEndElement(); // !rsm:ExchangedDocument
             #endregion
 
             #region SupplyChainTradeTransaction
-            //Gruppierung der Informationen zum Geschäftsvorfall
+            //Grouping of the information about the business transaction
             _Writer.WriteStartElement("rsm", "SupplyChainTradeTransaction");
 
             #region IncludedSupplyChainTradeLineItem            
@@ -149,27 +149,27 @@ namespace s2industries.ZUGFeRD
                 _Writer.WriteStartElement("ram", "IncludedSupplyChainTradeLineItem");
 
                 #region AssociatedDocumentLineDocument
-                //Gruppierung von allgemeinen Positionsangaben
+                //Grouping of general line item information
                 if (tradeLineItem.AssociatedDocument != null)
                 {
                     _Writer.WriteStartElement("ram", "AssociatedDocumentLineDocument", Profile.Basic | Profile.Comfort | Profile.Extended | Profile.XRechnung1 | Profile.XRechnung);
-                    // Kennung der Rechnungsposition, BT-126
+                    // Identifier of the invoice line, BT-126
                     if (!String.IsNullOrWhiteSpace(tradeLineItem.AssociatedDocument.LineID))
                     {
                         _Writer.WriteElementString("ram", "LineID", tradeLineItem.AssociatedDocument.LineID);
                     }
-                    // ID der übergeordneten Zeile, BT-X-304, Extended
+                    // ID of the parent line, BT-X-304, Extended
                     // It is necessary that Parent Line Id be written directly under LineId
                     if (!String.IsNullOrWhiteSpace(tradeLineItem.AssociatedDocument.ParentLineID))
                     {
                         _Writer.WriteElementString("ram", "ParentLineID", tradeLineItem.AssociatedDocument.ParentLineID, Profile.Extended);
                     }
-                    // Typ der Rechnungsposition (Code), BT-X-7, Extended
+                    // Type of the invoice line (code), BT-X-7, Extended
                     if (tradeLineItem.AssociatedDocument.LineStatusCode.HasValue)
                     {
                         _Writer.WriteElementString("ram", "LineStatusCode", EnumExtensions.EnumToString<LineStatusCodes>(tradeLineItem.AssociatedDocument.LineStatusCode), Profile.Extended);
                     }
-                    // Untertyp der Rechnungsposition, BT-X-8, Extended
+                    // Subtype of the invoice line, BT-X-8, Extended
                     if (tradeLineItem.AssociatedDocument.LineStatusReasonCode.HasValue)
                     {
                         _Writer.WriteElementString("ram", "LineStatusReasonCode", EnumExtensions.EnumToString<LineStatusReasonCodes>(tradeLineItem.AssociatedDocument.LineStatusReasonCode), Profile.Extended);
@@ -179,9 +179,9 @@ namespace s2industries.ZUGFeRD
                 }
                 #endregion
 
-                // TODO: IncludedNote            // BT-127, Detailinformationen zum Freitext zur Position, Basic+Comfort+Extended+XRechnung
+                // TODO: IncludedNote            // BT-127, Detailed information on the free text for the line, Basic+Comfort+Extended+XRechnung
 
-                // handelt es sich um einen Kommentar?
+                // is this a comment?
                 bool isCommentItem = false;
                 if ((tradeLineItem.AssociatedDocument?.Notes.Count > 0) && (tradeLineItem.BilledQuantity == 0) && (String.IsNullOrWhiteSpace(tradeLineItem.Description)))
                 {
@@ -189,7 +189,7 @@ namespace s2industries.ZUGFeRD
                 }
 
                 #region SpecifiedTradeProduct
-                //Eine Gruppe von betriebswirtschaftlichen Begriffen, die Informationen über die in Rechnung gestellten Waren und Dienstleistungen enthält
+                //A group of business terms containing information about the goods and services invoiced
                 _Writer.WriteStartElement("ram", "SpecifiedTradeProduct", Profile.Basic | Profile.Comfort | Profile.Extended | Profile.XRechnung1 | Profile.XRechnung);
                 if ((tradeLineItem.GlobalID != null) && (tradeLineItem.GlobalID.SchemeID.HasValue) && !String.IsNullOrWhiteSpace(tradeLineItem.GlobalID.ID))
                 {
@@ -198,29 +198,29 @@ namespace s2industries.ZUGFeRD
 
                 _Writer.WriteOptionalElementString("ram", "SellerAssignedID", tradeLineItem.SellerAssignedID, PROFILE_COMFORT_EXTENDED_XRECHNUNG);
                 _Writer.WriteOptionalElementString("ram", "BuyerAssignedID", tradeLineItem.BuyerAssignedID, PROFILE_COMFORT_EXTENDED_XRECHNUNG);
-                _Writer.WriteOptionalElementString("ram", "IndustryAssignedID", tradeLineItem.IndustryAssignedID, Profile.Extended); // BT-X-532, Von der Industrie zugewiesene Produktkennung
-                _Writer.WriteOptionalElementString("ram", "ModelID", tradeLineItem.ModelID, Profile.Extended); // BT-X-533, Modelkennung des Artikels
+                _Writer.WriteOptionalElementString("ram", "IndustryAssignedID", tradeLineItem.IndustryAssignedID, Profile.Extended); // BT-X-532, Product identifier assigned by the industry
+                _Writer.WriteOptionalElementString("ram", "ModelID", tradeLineItem.ModelID, Profile.Extended); // BT-X-533, Model identifier of the item
 
                 // BT-153
                 _Writer.WriteOptionalElementString("ram", "Name", tradeLineItem.Name, Profile.Basic | Profile.Comfort | Profile.Extended);
-                _Writer.WriteOptionalElementString("ram", "Name", isCommentItem ? "TEXT" : tradeLineItem.Name, Profile.XRechnung1 | Profile.XRechnung); // XRechnung erfordert einen Item-Namen (BR-25)
+                _Writer.WriteOptionalElementString("ram", "Name", isCommentItem ? "TEXT" : tradeLineItem.Name, Profile.XRechnung1 | Profile.XRechnung); // XRechnung requires an item name (BR-25)
 
                 _Writer.WriteOptionalElementString("ram", "Description", tradeLineItem.Description, PROFILE_COMFORT_EXTENDED_XRECHNUNG);
 
                 // TODO: BatchID cardinality=0..n
-                _Writer.WriteOptionalElementString("ram", "BatchID", tradeLineItem.BatchID, Profile.Extended); // BT-X-534, Kennung der Charge (des Loses) des Artikels
-                _Writer.WriteOptionalElementString("ram", "BrandName", tradeLineItem.BrandName, Profile.Extended); // BT-X-535, Markenname des Artikels
-                _Writer.WriteOptionalElementString("ram", "ModelName", tradeLineItem.ModelName, Profile.Extended); // BT-X-536, Modellbezeichnung des Artikels
+                _Writer.WriteOptionalElementString("ram", "BatchID", tradeLineItem.BatchID, Profile.Extended); // BT-X-534, Identifier of the batch (lot) of the item
+                _Writer.WriteOptionalElementString("ram", "BrandName", tradeLineItem.BrandName, Profile.Extended); // BT-X-535, Brand name of the item
+                _Writer.WriteOptionalElementString("ram", "ModelName", tradeLineItem.ModelName, Profile.Extended); // BT-X-536, Model name of the item
 
-                // BG-32, Artikelattribute
+                // BG-32, Item attributes
                 if (tradeLineItem.ApplicableProductCharacteristics?.Any() == true)
                 {
                     foreach (var productCharacteristic in tradeLineItem.ApplicableProductCharacteristics)
                     {
                         _Writer.WriteStartElement("ram", "ApplicableProductCharacteristic");
-                        // TODO: TypeCode        // BT-X-11, Art der Produkteigenschaft (Code), Extended
+                        // TODO: TypeCode        // BT-X-11, Type of the product characteristic (code), Extended
                         _Writer.WriteOptionalElementString("ram", "Description", productCharacteristic.Description);
-                        // TODO: ValueMeasure    // BT-X-12, Wert der Produkteigenschaft (numerische Messgröße), mit unitCode, Extended
+                        // TODO: ValueMeasure    // BT-X-12, Value of the product characteristic (numeric measure), with unitCode, Extended
                         _Writer.WriteOptionalElementString("ram", "Value", productCharacteristic.Value); // BT-161
                         _Writer.WriteEndElement(); // !ram:ApplicableProductCharacteristic
                     }
@@ -248,9 +248,9 @@ namespace s2industries.ZUGFeRD
                     _Writer.WriteEndElement(); // !ram:DesignatedProductClassification
                 }
 
-                // TODO: IndividualTradeProductInstance, BG-X-84, Artikel (Handelsprodukt) Instanzen
+                // TODO: IndividualTradeProductInstance, BG-X-84, Item (trade product) instances
 
-                // BT-159, Detailinformationen zur Produktherkunft
+                // BT-159, Detailed information on the product origin
                 if (tradeLineItem.OriginTradeCountry != null)
                 {
                     _Writer.WriteStartElement("ram", "OriginTradeCountry", PROFILE_COMFORT_EXTENDED_XRECHNUNG);
@@ -286,7 +286,7 @@ namespace s2industries.ZUGFeRD
                 #endregion
 
                 #region SpecifiedLineTradeAgreement (Basic, Comfort, Extended, XRechnung)
-                //Eine Gruppe von betriebswirtschaftlichen Begriffen, die Informationen über den Preis für die in der betreffenden Rechnungsposition in Rechnung gestellten Waren und Dienstleistungen enthält
+                //A group of business terms containing information about the price of the goods and services invoiced in the invoice line concerned
 
                 if (descriptor.Profile.In(Profile.Basic, Profile.Comfort, Profile.Extended, Profile.XRechnung, Profile.XRechnung1))
                 {
@@ -314,7 +314,7 @@ namespace s2industries.ZUGFeRD
                     #endregion
 
                     #region BuyerOrderReferencedDocument (Comfort, Extended, XRechnung)
-                    // Detailangaben zur zugehörigen Bestellung
+                    // Details of the associated order
                     bool hasLineID = !string.IsNullOrWhiteSpace(tradeLineItem.BuyerOrderReferencedDocument?.LineID);
                     bool hasIssuerAssignedID = !string.IsNullOrWhiteSpace(tradeLineItem.BuyerOrderReferencedDocument?.ID);
                     bool hasIssueDateTime = tradeLineItem.BuyerOrderReferencedDocument?.IssueDateTime != null;
@@ -325,7 +325,7 @@ namespace s2industries.ZUGFeRD
                     {
                         _Writer.WriteStartElement("ram", "BuyerOrderReferencedDocument", PROFILE_COMFORT_EXTENDED_XRECHNUNG);
 
-                        //Bestellnummer
+                        //Order number
                         _Writer.WriteOptionalElementString("ram", "IssuerAssignedID", tradeLineItem.BuyerOrderReferencedDocument.ID, Profile.Extended);
 
                         // reference to the order position
@@ -346,7 +346,7 @@ namespace s2industries.ZUGFeRD
                     #endregion
 
                     #region ContractReferencedDocument
-                    //Detailangaben zum zugehörigen Vertrag
+                    //Details of the associated contract
                     if (tradeLineItem.ContractReferencedDocument != null)
                     {
                         _Writer.WriteStartElement("ram", "ContractReferencedDocument", Profile.Extended);
@@ -371,7 +371,7 @@ namespace s2industries.ZUGFeRD
 
                     #region AdditionalReferencedDocument (Extended)
 
-                    //Detailangaben zu einer zusätzlichen Dokumentenreferenz
+                    //Details of an additional document reference
                     foreach (AdditionalReferencedDocument document in tradeLineItem.AdditionalReferencedDocuments.Where(x => x.TypeCode != AdditionalReferencedDocumentTypeCode.InvoiceDataSheet))
                     {
                         _writeAdditionalReferencedDocument(document, Profile.Extended, "BG-X-3");
@@ -413,7 +413,7 @@ namespace s2industries.ZUGFeRD
                     #endregion // !GrossPriceProductTradePrice(Comfort|Extended|XRechnung)
 
                     #region NetPriceProductTradePrice
-                    //Im Nettopreis sind alle Zu- und Abschläge enthalten, jedoch nicht die Umsatzsteuer.
+                    //The net price includes all charges and allowances, but not the VAT.
                     _WriteComment(_Writer, options, InvoiceCommentConstants.NetPriceProductTradePriceComment);
                     _Writer.WriteStartElement("ram", "NetPriceProductTradePrice", Profile.Basic | Profile.Comfort | Profile.Extended | Profile.XRechnung1 | Profile.XRechnung);
                     _writeOptionalAdaptiveAmount(_Writer, "ram", "ChargeAmount", tradeLineItem.NetUnitPrice, 2, 4); // BT-146
@@ -512,7 +512,7 @@ namespace s2industries.ZUGFeRD
                     _Writer.WriteOptionalElementString("ram", "ExemptionReasonCode", tradeLineItem.TaxExemptionReasonCode?.EnumToString(), Profile.Extended); // BT-X-97
                 }
 
-                if (tradeLineItem.TaxCategoryCode.HasValue && (tradeLineItem.TaxCategoryCode.Value != TaxCategoryCodes.O)) // notwendig, damit die Validierung klappt
+                if (tradeLineItem.TaxCategoryCode.HasValue && (tradeLineItem.TaxCategoryCode.Value != TaxCategoryCodes.O)) // necessary for the validation to succeed
                 {
                     _Writer.WriteElementString("ram", "RateApplicablePercent", _formatDecimal(tradeLineItem.TaxPercent)); // BT-152
                 }
@@ -542,7 +542,7 @@ namespace s2industries.ZUGFeRD
                 #endregion
 
                 #region SpecifiedTradeAllowanceCharge (Basic, Comfort, Extended, XRechnung)
-                //Abschläge auf Ebene der Rechnungsposition (Basic, Comfort, Extended, XRechnung)
+                //Allowances at invoice line level (Basic, Comfort, Extended, XRechnung)
                 if (descriptor.Profile.In(Profile.Basic, Profile.Comfort, Profile.Extended, Profile.XRechnung1, Profile.XRechnung))
                 {
                     foreach (TradeAllowance specifiedTradeAllowance in tradeLineItem.GetSpecifiedTradeAllowances()) // BG-28
@@ -558,7 +558,7 @@ namespace s2industries.ZUGFeRD
                 #endregion
 
                 #region SpecifiedTradeSettlementLineMonetarySummation (Basic, Comfort, Extended)
-                //Detailinformationen zu Positionssummen
+                //Detailed information on line totals
                 _WriteComment(_Writer, options, InvoiceCommentConstants.SpecifiedTradeSettlementLineMonetarySummationComment);
                 _Writer.WriteStartElement("ram", "SpecifiedTradeSettlementLineMonetarySummation");
                 decimal lineTotalAmount = 0m;
@@ -579,13 +579,13 @@ namespace s2industries.ZUGFeRD
                 _Writer.WriteValue(_formatDecimal(lineTotalAmount));
                 _Writer.WriteEndElement(); // !ram:LineTotalAmount
 
-                // Gesamtbetrag der Positionszu- und Abschläge; nur Extended, in EN 16931 nicht verwendet.
+                // Total amount of the line charges and allowances; Extended only, not used in EN 16931.
                 _writeOptionalAmount(_Writer, "ram", "TotalAllowanceChargeAmount", tradeLineItem.TotalAllowanceChargeAmount, 2, false, Profile.Extended);
                 _Writer.WriteEndElement(); // ram:SpecifiedTradeSettlementMonetarySummation
                 #endregion                
 
                 #region AdditionalReferencedDocument
-                //Objektkennung auf Ebene der Rechnungsposition, BT-128-00
+                //Object identifier at invoice line level, BT-128-00
                 if (tradeLineItem.GetAdditionalReferencedDocuments().Count > 0)
                 {
                     foreach (var document in tradeLineItem.GetAdditionalReferencedDocuments()
@@ -607,7 +607,7 @@ namespace s2industries.ZUGFeRD
                 #endregion
 
                 #region ReceivableSpecifiedTradeAccountingAccount
-                // Detailinformationen zur Buchungsreferenz, BT-133-00
+                // Detailed information on the accounting reference, BT-133-00
                 if (tradeLineItem.ReceivableSpecifiedTradeAccountingAccounts?.Any() == true)
                 {
                     foreach (var traceAccountingAccount in tradeLineItem.ReceivableSpecifiedTradeAccountingAccounts)
@@ -847,7 +847,7 @@ namespace s2industries.ZUGFeRD
             {
                 _Writer.WriteStartElement("ram", "DeliveryNoteReferencedDocument", Profile.Extended);
                 _Writer.WriteElementString("ram", "IssuerAssignedID", this._Descriptor.DeliveryNoteReferencedDocument.ID);
-                // TODO: LineID, Lieferscheinposition, BT-X-93
+                // TODO: LineID, delivery note line, BT-X-93
 
                 if (this._Descriptor.DeliveryNoteReferencedDocument.IssueDateTime.HasValue)
                 {
@@ -897,13 +897,13 @@ namespace s2industries.ZUGFeRD
                 _Writer.WriteElementString("ram", "CreditorReferenceID", _Descriptor.PaymentMeans?.SEPACreditorIdentifier, ALL_PROFILES ^ Profile.Minimum);
             }
 
-            //   2. PaymentReference (optional), Verwendungszweck, BT-83
+            //   2. PaymentReference (optional), purpose of payment, BT-83
             _Writer.WriteOptionalElementString("ram", "PaymentReference", this._Descriptor.PaymentReference, ALL_PROFILES ^ Profile.Minimum);
 
             //   3. TaxCurrencyCode (optional)
             //   BT-6
-            // BR-53 verlangt BT-111 zu BT-6; R005 verlangt eine von BT-5 abweichende Währung.
-            // Die gemeinsame Bedingung verhindert BT-6 ohne tatsächlich ausgegebenen Betrag.
+            // BR-53 requires BT-111 for BT-6; R005 requires a currency that differs from BT-5.
+            // The combined condition prevents BT-6 without an amount actually being written.
             bool writeAccountingCurrency = this._Descriptor.TaxCurrency.HasValue &&
                 this._Descriptor.TaxCurrency.Value != this._Descriptor.Currency &&
                 this._Descriptor.TaxTotalAmountInAccountingCurrency.HasValue;
@@ -1221,12 +1221,12 @@ namespace s2industries.ZUGFeRD
             }
 
             #region SpecifiedTradeSettlementHeaderMonetarySummation
-            //Gesamtsummen auf Dokumentenebene
+            //Grand totals at document level
             _WriteComment(_Writer, options, InvoiceCommentConstants.SpecifiedTradeSettlementHeaderMonetarySummationComment);
             _Writer.WriteStartElement("ram", "SpecifiedTradeSettlementHeaderMonetarySummation");
-            _writeAmount(_Writer, "ram", "LineTotalAmount", this._Descriptor.LineTotalAmount, profile: ALL_PROFILES ^ Profile.Minimum);   // Summe der Nettobeträge aller Rechnungspositionen
-            _writeOptionalAmount(_Writer, "ram", "ChargeTotalAmount", this._Descriptor.ChargeTotalAmount, profile: ALL_PROFILES ^ Profile.Minimum);       // Summe der Zuschläge auf Dokumentenebene, BT-108
-            _writeOptionalAmount(_Writer, "ram", "AllowanceTotalAmount", this._Descriptor.AllowanceTotalAmount, profile: ALL_PROFILES ^ Profile.Minimum); // Summe der Abschläge auf Dokumentenebene, BT-107
+            _writeAmount(_Writer, "ram", "LineTotalAmount", this._Descriptor.LineTotalAmount, profile: ALL_PROFILES ^ Profile.Minimum);   // Sum of the net amounts of all invoice lines
+            _writeOptionalAmount(_Writer, "ram", "ChargeTotalAmount", this._Descriptor.ChargeTotalAmount, profile: ALL_PROFILES ^ Profile.Minimum);       // Sum of the charges at document level, BT-108
+            _writeOptionalAmount(_Writer, "ram", "AllowanceTotalAmount", this._Descriptor.AllowanceTotalAmount, profile: ALL_PROFILES ^ Profile.Minimum); // Sum of the allowances at document level, BT-107
                                                                                                                                                 // both fields are mandatory according to BR-FXEXT-CO-11
                                                                                                                                                 // and BR-FXEXT-CO-12
 
@@ -1234,16 +1234,16 @@ namespace s2industries.ZUGFeRD
             {
                 // there shall be no currency for tax basis total amount, see
                 // https://github.com/stephanstapel/ZUGFeRD-csharp/issues/56#issuecomment-655525467
-                _writeOptionalAmount(_Writer, "ram", "TaxBasisTotalAmount", this._Descriptor.TaxBasisAmount, forceCurrency: false);   // Rechnungsgesamtbetrag ohne Umsatzsteuer
+                _writeOptionalAmount(_Writer, "ram", "TaxBasisTotalAmount", this._Descriptor.TaxBasisAmount, forceCurrency: false);   // Invoice total excluding VAT
             }
             else
             {
-                _writeOptionalAmount(_Writer, "ram", "TaxBasisTotalAmount", this._Descriptor.TaxBasisAmount);   // Rechnungsgesamtbetrag ohne Umsatzsteuer
+                _writeOptionalAmount(_Writer, "ram", "TaxBasisTotalAmount", this._Descriptor.TaxBasisAmount);   // Invoice total excluding VAT
             }
 
-            _writeOptionalAmount(_Writer, "ram", "TaxTotalAmount", this._Descriptor.TaxTotalAmount, forceCurrency: true);               // BT-110: Gesamtbetrag der Rechnungsumsatzsteuer in Rechnungswährung
+            _writeOptionalAmount(_Writer, "ram", "TaxTotalAmount", this._Descriptor.TaxTotalAmount, forceCurrency: true);               // BT-110: Total VAT amount of the invoice in the invoice currency
 
-            // BT-111: Steuerbetrag in der von BT-5 abweichenden Buchungswährung BT-6.
+            // BT-111: Tax amount in the accounting currency BT-6, which differs from BT-5.
             if (writeAccountingCurrency)
             {
                 _Writer.WriteStartElement("ram", "TaxTotalAmount");
@@ -1252,10 +1252,10 @@ namespace s2industries.ZUGFeRD
                 _Writer.WriteEndElement(); // !ram:TaxTotalAmount
             }
 
-            _writeOptionalAmount(_Writer, "ram", "RoundingAmount", this._Descriptor.RoundingAmount, profile: Profile.Comfort | Profile.Extended | Profile.XRechnung1 | Profile.XRechnung);  // RoundingAmount  //Rundungsbetrag
-            _writeOptionalAmount(_Writer, "ram", "GrandTotalAmount", this._Descriptor.GrandTotalAmount);                                // Rechnungsgesamtbetrag einschließlich Umsatzsteuer
-            _writeOptionalAmount(_Writer, "ram", "TotalPrepaidAmount", this._Descriptor.TotalPrepaidAmount);                            // Vorauszahlungsbetrag
-            _writeOptionalAmount(_Writer, "ram", "DuePayableAmount", this._Descriptor.DuePayableAmount);                                // Fälliger Zahlungsbetrag
+            _writeOptionalAmount(_Writer, "ram", "RoundingAmount", this._Descriptor.RoundingAmount, profile: Profile.Comfort | Profile.Extended | Profile.XRechnung1 | Profile.XRechnung);  // RoundingAmount  //Rounding amount
+            _writeOptionalAmount(_Writer, "ram", "GrandTotalAmount", this._Descriptor.GrandTotalAmount);                                // Invoice grand total including VAT
+            _writeOptionalAmount(_Writer, "ram", "TotalPrepaidAmount", this._Descriptor.TotalPrepaidAmount);                            // Prepaid amount
+            _writeOptionalAmount(_Writer, "ram", "DuePayableAmount", this._Descriptor.DuePayableAmount);                                // Amount due for payment
             _Writer.WriteEndElement(); // !ram:SpecifiedTradeSettlementMonetarySummation
             #endregion
 
@@ -1276,7 +1276,7 @@ namespace s2industries.ZUGFeRD
             #endregion
 
             #region ReceivableSpecifiedTradeAccountingAccount
-            // Detailinformationen zur Buchungsreferenz, BT-19-00
+            // Detailed information on the accounting reference, BT-19-00
             if (this._Descriptor.AnyReceivableSpecifiedTradeAccountingAccounts())
             {
                 foreach (var traceAccountingAccount in this._Descriptor.GetReceivableSpecifiedTradeAccountingAccounts())
@@ -1370,7 +1370,7 @@ namespace s2industries.ZUGFeRD
 
 
         /// <summary>
-        /// Prüft die für BG-X-45 vorgeschriebenen Daten vor der Serialisierung.
+        /// Checks the data required for BG-X-45 before serialization.
         /// </summary>
         private void _validateAdvancePayments()
         {
@@ -1414,7 +1414,7 @@ namespace s2industries.ZUGFeRD
             writer.WriteElementString("udt", "Indicator", tradeAllowanceCharge.ChargeIndicator ? "true" : "false"); // BG-21-1
             writer.WriteEndElement(); // !ram:ChargeIndicator
 
-            // TODO: SequenceNumeric, BT-X-268, Berechnungsreihenfolge
+            // TODO: SequenceNumeric, BT-X-268, Calculation sequence
 
             if (tradeAllowanceCharge.ChargePercentage.HasValue)
             {
@@ -1430,7 +1430,7 @@ namespace s2industries.ZUGFeRD
                 writer.WriteEndElement();
             }
 
-            // TODO: BasisQuantity (+unitCode), BT-X-269, Basismenge des Rabatts
+            // TODO: BasisQuantity (+unitCode), BT-X-269, Base quantity of the discount
 
             writer.WriteStartElement("ram", "ActualAmount"); // BT-99
             writer.WriteValue(_formatDecimal(tradeAllowanceCharge.ActualAmount, 2));

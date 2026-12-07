@@ -390,7 +390,7 @@ namespace s2industries.ZUGFeRD
 
             if (!item.UnitCode.HasValue)
             {
-                // UnitCode alternativ aus BilledQuantity extrahieren
+                // Alternatively extract UnitCode from BilledQuantity
                 item.UnitCode = EnumExtensions.StringToNullableEnum<QuantityCodes>(XmlUtils.NodeAsString(tradeLineItem, ".//ram:BilledQuantity/@unitCode", nsmgr));
             }
 

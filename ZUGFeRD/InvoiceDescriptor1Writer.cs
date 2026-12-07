@@ -108,7 +108,7 @@ namespace s2industries.ZUGFeRD
             _Writer.WriteStartElement("rsm", "HeaderExchangedDocument");
             _Writer.WriteElementString("ram", "ID", this._Descriptor.InvoiceNo);
             _Writer.WriteElementString("ram", "Name", this._Descriptor.Name);
-            _Writer.WriteElementString("ram", "TypeCode", String.Format("{0}", EnumExtensions.EnumToString<InvoiceType>(this._Descriptor.Type))); //Code für den Rechnungstyp
+            _Writer.WriteElementString("ram", "TypeCode", String.Format("{0}", EnumExtensions.EnumToString<InvoiceType>(this._Descriptor.Type))); //Code for the invoice type
 
             if (this._Descriptor.InvoiceDate.HasValue)
             {
@@ -187,7 +187,7 @@ namespace s2industries.ZUGFeRD
 
             _Writer.WriteEndElement(); // !ApplicableSupplyChainTradeAgreement
 
-            _Writer.WriteStartElement("ram", "ApplicableSupplyChainTradeDelivery"); // Pflichteintrag
+            _Writer.WriteStartElement("ram", "ApplicableSupplyChainTradeDelivery"); // Mandatory entry
 
             //RelatedSupplyChainConsignment --> SpecifiedLogisticsTransportMovement --> ModeCode // Only in extended profile
             if (this._Descriptor.TransportMode != null)
@@ -476,7 +476,7 @@ namespace s2industries.ZUGFeRD
                     _Writer.WriteEndElement(); // ram:AssociatedDocumentLineDocument
                 }
 
-                // handelt es sich um einen Kommentar?
+                // is this a comment?
                 if ((tradeLineItem.AssociatedDocument?.Notes.Count > 0) && (tradeLineItem.BilledQuantity == 0) && (String.IsNullOrWhiteSpace(tradeLineItem.Description)))
                 {
                     _Writer.WriteEndElement(); // !ram:IncludedSupplyChainTradeLineItemComment
@@ -1043,9 +1043,9 @@ namespace s2industries.ZUGFeRD
             }
 
             // only these types are allowed
-            // 84: 'Wertbelastung/Wertrechnung ohne Warenbezug'
-            // 380: 'Handelsrechnung (Rechnung für Waren und Dienstleistungen)'
-            // 389: 'Selbst ausgestellte Rechnung (Steuerrechtliche Gutschrift/Gutschriftsverfahren)'
+            // 84: 'Value debit/value invoice without reference to goods'
+            // 380: 'Commercial invoice (invoice for goods and services)'
+            // 389: 'Self-billed invoice (tax-law credit note/self-billing procedure)'
             //
             // this is documented in ZUGFeRD-Format_1p0_c1p0_Codelisten.pdf
             // all other types are mapped accordingly

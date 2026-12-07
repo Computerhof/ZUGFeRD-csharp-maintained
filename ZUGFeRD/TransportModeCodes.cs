@@ -20,8 +20,7 @@
 namespace s2industries.ZUGFeRD
 {
     /// <summary>
-    ///     Eine Konsignation auf Kopfebene, die mit dieser Handelslieferung zusammenhängt.
-    ///     A logistics transport movement specified for this supply chain consignment.
+        ///     A logistics transport movement specified for this supply chain consignment.
     ///     BT-X-152
     /// </summary>
     public enum TransportModeCodes

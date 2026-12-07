@@ -24,11 +24,11 @@ using System.Threading.Tasks;
 
 namespace s2industries.ZUGFeRD
 {
-    /// <summary>Detailinformationen zur Buchungsreferenz</summary>
+    /// <summary>Detailed information on the accounting reference</summary>
     public class ReceivableSpecifiedTradeAccountingAccount
     {
         /// <summary>
-        /// Ein Textwert, der angibt, an welcher Stelle die betreffenden Daten in den Finanzkonten des Käufers zu verbuchen sind
+        /// A text value specifying where the relevant data is to be booked in the buyer's financial accounts
         /// </summary>
         public string TradeAccountID { get; set; }
 

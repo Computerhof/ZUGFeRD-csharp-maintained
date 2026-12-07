@@ -75,8 +75,7 @@ namespace s2industries.ZUGFeRD
         C26,
 
         /// <summary>
-        /// Eins (Stück)
-        /// Abkürzung: Stk.
+        /// one (piece)
         ///
         /// Previously, PCE was also used. This has been removed.
         /// </summary>
@@ -89,13 +88,13 @@ namespace s2industries.ZUGFeRD
         CEL,
 
         /// <summary>
-        /// centigram; Zentigramm
+        /// centigram
         /// </summary>
         [EnumStringValue("CGM")]
         CGM,
 
         /// <summary>
-        /// hundred leave; 100 Blätter
+        /// hundred leave; 100 leaves
         /// A unit of count defining the number of leaves, expressed in units of one hundred leaves.
         /// </summary>
         CLF,
@@ -127,8 +126,7 @@ namespace s2industries.ZUGFeRD
         D46,
 
         /// <summary>
-        /// Tag
-        /// Abkürzung: Tag(e)
+        /// day
         /// </summary>
         DAY,
 
@@ -186,8 +184,7 @@ namespace s2industries.ZUGFeRD
         HLT,
 
         /// <summary>
-        /// Stunde
-        /// Abkürzung: Std.
+        /// hour
         /// </summary>
         HUR,
 
@@ -230,8 +227,8 @@ namespace s2industries.ZUGFeRD
         K40,
 
         /// <summary>
-        /// Kilogramm
-        /// Abkürzung: kg
+        /// kilogram
+        /// Abbreviation: kg
         /// </summary>
         KGM,
 
@@ -242,7 +239,7 @@ namespace s2industries.ZUGFeRD
 
         /// <summary>
         /// kilovar
-        /// Abkürzung: kVAR
+        /// Abbreviation: kVAR
         /// </summary>
         KVR,
 
@@ -252,27 +249,27 @@ namespace s2industries.ZUGFeRD
         CEN,
 
         /// <summary>
-        /// Zentimeter
-        /// Abkürzung: cm
+        /// centimetre
+        /// Abbreviation: cm
         /// </summary>
         CMT,
 
         /// <summary>
-        /// Kilometer
-        /// Abkürzung: km (Rec20r13) für XRechnung
+        /// kilometre
+        /// Abbreviation: km (Rec20r13) for XRechnung
         /// </summary>
         [EnumStringValue("KMT", "KTM")]
         KMT,
 
         /// <summary>
-        /// Kilowattstunde
-        /// Abkürzung: kWh
+        /// kilowatt hour
+        /// Abbreviation: kWh
         /// </summary>
         KWH,
 
         /// <summary>
-        /// Kilowatt
-        /// Abkürzung: kW
+        /// kilowatt
+        /// Abbreviation: kW
         /// </summary>
         KWT,
 
@@ -287,14 +284,13 @@ namespace s2industries.ZUGFeRD
         LN,
 
         /// <summary>
-        /// Pauschale
-        /// Abkürzung: pausch.
+        /// lump sum
         /// </summary>
         LS,
 
         /// <summary>
-        /// Liter
-        /// Abkürzung: l
+        /// litre
+        /// Abbreviation: l
         /// </summary>
         LTR,
 
@@ -316,44 +312,44 @@ namespace s2industries.ZUGFeRD
         MBR,
 
         /// <summary>
-        /// Minute
-        /// Abkürzung: min
+        /// minute
+        /// Abbreviation: min
         /// </summary>
         MIN,
 
         /// <summary>
-        /// Quadratmillimeter
-        /// Abkürzung: mm^2
+        /// square millimetre
+        /// Abbreviation: mm^2
         /// </summary>
         MMK,
 
         /// <summary>
-        /// Millimeter
-        /// Abkürzung: mm
+        /// millimetre
+        /// Abbreviation: mm
         /// </summary>
         MMT,
 
         /// <summary>
-        /// Quadratmeter
-        /// Abkürzung: m^2
+        /// square metre
+        /// Abbreviation: m^2
         /// </summary>
         MTK,
 
         /// <summary>
-        /// Kubikmeter
-        /// Abkürzung: m^3
+        /// cubic metre
+        /// Abbreviation: m^3
         /// </summary>
         MTQ,
 
         /// <summary>
-        /// Meter
-        /// Abkürzung: m
+        /// metre
+        /// Abbreviation: m
         /// </summary>
         MTR,
 
         /// <summary>
-        /// Megawatt Stunde (1000 kW.h)
-        /// Abkürzung: MWh
+        /// megawatt hour (1000 kW.h)
+        /// Abbreviation: MWh
         /// </summary>
         MWH,
 
@@ -403,8 +399,7 @@ namespace s2industries.ZUGFeRD
         MQW,
 
         /// <summary>
-        /// Anzahl Artikel
-        /// Abkürzung: Anz.
+        /// number of articles
         /// </summary>
         NAR,
 
@@ -415,13 +410,12 @@ namespace s2industries.ZUGFeRD
         NMP,
 
         /// <summary>
-        /// Prozent
-        /// Abkürzung: %
+        /// percent
+        /// Abbreviation: %
         /// </summary>
         P1,
 
         /// <summary>
-        /// Paar
         /// Pair
         /// </summary>
         /// <remarks>
@@ -434,38 +428,32 @@ namespace s2industries.ZUGFeRD
 
         /// <summary>
         /// Set
-        /// Abkürzung: Set(s)
+        /// Abbreviation: set(s)
         /// </summary>
         SET,
 
         /// <summary>
-        /// Tonne (metrisch)
-        /// Abkürzung:  t
+        /// tonne (metric ton)
+        /// Abbreviation: t
         /// </summary>
         TNE,
 
         /// <summary>
-        /// Woche
-        /// Abkürzung: Woche(n)
+        /// week
         /// </summary>
         WEE,
 
         /// <summary>
-        /// Monat
-        /// Abkürzung: Monat(e)
+        /// month
         /// </summary>
         MON,
 
         /// <summary>
-        /// Jahr
-        /// Abkürzung: Jahr(e)
+        /// year
         /// </summary>
         ANN,
 
         /// <summary>
-        /// Quartal
-        /// Abkürzung: Quartal(e)
-        ///
         /// Quarter (of a year)
         /// </summary>
         QAN,
@@ -476,16 +464,12 @@ namespace s2industries.ZUGFeRD
         RM,
 
         /// <summary>
-        /// Halbjahr
-        /// Abkürzung: Halbjahre(e)
-        ///
         /// Half (of a year)
         /// </summary>
         SAN,
 
         /// <summary>
-        /// Sekunde
-        /// Abkürzung: Sekunde(n)
+        /// second
         /// </summary>
         SEC,
 
@@ -495,14 +479,12 @@ namespace s2industries.ZUGFeRD
         TP,
 
         /// <summary>
-        /// Bündel
-        /// Abkürzung: Bund
+        /// bundle
         /// </summary>
         XBE,
 
         /// <summary>
-        /// Flasche
-        /// Abkürzung: Fl
+        /// bottle
         /// Previously, BO was also used. This has been removed.
         /// </summary>
         /// <remarks>
@@ -513,16 +495,14 @@ namespace s2industries.ZUGFeRD
         XBO,
 
         /// <summary>
-        /// Karton
-        /// Abkürzung: Kt
+        /// carton
         /// Previously, CT was also used. This has been removed.
         /// </summary>
         [EnumStringValue("XCT", "CT")]
         XCT,
 
         /// <summary>
-        /// Palette
-        /// Abkürzung: Pal
+        /// pallet
         /// Previously, PX was also used. This has been removed.
         /// </summary>
         /// <remarks>
@@ -532,13 +512,11 @@ namespace s2industries.ZUGFeRD
         XPX,
 
         /// <summary>
-        /// Stange
-        /// Abkürzung: Stg
+        /// rod
         /// </summary>
         XRD,
 
         /// <summary>
-        /// Kiste oder ein Gestell, das mehrere Flaschen sicher hält
         /// Bottlecrate / bottlerack
         /// Previously, BC was also used. This has been removed.
         /// </summary>
@@ -546,14 +524,12 @@ namespace s2industries.ZUGFeRD
         XBC,
 
         /// <summary>
-        /// Tafel/Board
-        /// Abkürzung: Tf
+        /// board
         /// </summary>
         XBD,
 
         /// <summary>
-        /// tausend Stück
-        /// Abkürzung: Tsd
+        /// thousand pieces
         /// </summary>
         /// <remarks>
         /// A unit of count defining the number of pieces in multiples of 1000 (piece: a single item, article or exemplar).
@@ -561,7 +537,7 @@ namespace s2industries.ZUGFeRD
         T3,
 
         /// <summary>
-        /// Verpackung
+        /// package
         /// </summary>
         /// <remarks>
         /// Standard packaging unit
@@ -569,8 +545,8 @@ namespace s2industries.ZUGFeRD
         XPK,
 
         /// <summary>
-        /// Ar
-        /// Abkürzung: a
+        /// are
+        /// Abbreviation: a
         /// </summary>
         /// <remarks>
         /// 100 m^2
@@ -578,17 +554,17 @@ namespace s2industries.ZUGFeRD
         FF,
 
         /// <summary>
-        /// Rolle
+        /// roll
         /// </summary>
         XRO,
 
         /// <summary>
-        /// Dose
+        /// tin
         /// </summary>
         XTN,
 
         /// <summary>
-        /// Kanister
+        /// canister
         /// </summary>
         XCI,
 
@@ -598,32 +574,32 @@ namespace s2industries.ZUGFeRD
         XTU,
 
         /// <summary>
-        /// Beutel
+        /// bag
         /// </summary>
         XBG,
 
         /// <summary>
-        /// (Papier) Bogen
+        /// sheet (paper)
         /// </summary>
         XST,
 
         /// <summary>
-        /// Sack
+        /// sack
         /// </summary>
         XSA,
 
         /// <summary>
-        /// Fass
+        /// barrel
         /// </summary>
         XBA,
 
         /// <summary>
-        /// Eimer
+        /// bucket
         /// </summary>
         XBJ,
 
         /// <summary>
-        /// Gramm
+        /// gram
         /// </summary>
         GRM,
 
@@ -644,25 +620,22 @@ namespace s2industries.ZUGFeRD
         XBX,
 
         /// <summary>
-        /// Trommel
         /// Drum
         /// </summary>
         XDR,
 
         /// <summary>
-        /// Kiste
         /// Crate
         /// </summary>
         XCR,
 
         /// <summary>
-        /// Becher
         /// Cup
         /// </summary>
         XCU,
 
         /// <summary>
-        /// Block
+        /// block
         /// </summary>
         [EnumStringValue("XOK", "D64")]
         XOK,
@@ -679,25 +652,22 @@ namespace s2industries.ZUGFeRD
         XCH,
 
         /// <summary>
-        /// Korb
         /// Basket
         /// </summary>
         XBK,
 
         /// <summary>
-        /// Matte
         /// Mat
         /// </summary>
         XMT,
 
         /// <summary>
-        /// Zentner
         /// decitonne
         /// </summary>
         DTN,
 
         /// <summary>
-        /// Portion
+        /// portion
         /// </summary>
         /// <remarks>
         /// A quantity of allowance of food allotted to, or enough for, one person.
@@ -706,69 +676,69 @@ namespace s2industries.ZUGFeRD
 
         /// <summary>
         /// microcurie
-        /// Abkürzung: µCi
+        /// Abbreviation: µCi
         /// </summary>
         M5,
 
         /// <summary>
         /// microlitre
-        /// Abkürzung: µl
+        /// Abbreviation: µl
         /// </summary>
         [EnumStringValue("4G")]
         _4G,
 
         /// <summary>
         /// megabecquerel
-        /// Abkürzung: MBq
+        /// Abbreviation: MBq
         /// </summary>
         [EnumStringValue("4N")]
         _4N,
 
         /// <summary>
         /// microgram
-        /// Abkürzung: µg
+        /// Abbreviation: µg
         /// </summary>
         MC,
 
         /// <summary>
         /// micromole
-        /// Abkürzung: µmol
+        /// Abbreviation: µmol
         /// </summary>
         FH,
 
         /// <summary>
         /// becquerel
-        /// Abkürzung: Bq
+        /// Abbreviation: Bq
         /// </summary>
         BQL,
 
         /// <summary>
         /// curie
-        /// Abkürzung: Ci
+        /// Abbreviation: Ci
         /// </summary>
         CUR,
 
         /// <summary>
         /// millicurie
-        /// Abkürzung: mCi
+        /// Abbreviation: mCi
         /// </summary>
         MCU,
 
         /// <summary>
         /// milligram
-        /// Abkürzung: mg
+        /// Abbreviation: mg
         /// </summary>
         MGM,
 
         /// <summary>
         /// millilitre
-        /// Abkürzung: ml
+        /// Abbreviation: ml
         /// </summary>
         MLT,
 
         /// <summary>
         /// nanomole
-        /// Abkürzung: nmol
+        /// Abbreviation: nmol
         /// </summary>
         Z9,
 
@@ -804,7 +774,7 @@ namespace s2industries.ZUGFeRD
         /// Metric Carat
         /// </summary>
         /// <remarks>
-        /// Einheit für die Masse von Edelsteinen. Abkürzung Kt oder ct (kein gesetzliches Einheitszeichen)
+        /// Unit for the mass of gemstones. Abbreviation Kt or ct (not a legal unit symbol)
         /// </remarks>
         CTM,
 

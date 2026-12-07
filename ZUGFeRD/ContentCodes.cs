@@ -29,38 +29,38 @@ namespace s2industries.ZUGFeRD
     public enum ContentCodes
     {
         /// <summary>
-        ///  Die Ware bleibt bis zur vollständigen Bezahlung
-        ///  unser Eigentum. 
+        ///  The goods remain our property until full
+        ///  payment has been made.
         /// </summary>
         EEV,
 
         /// <summary>
-        /// Die Ware bleibt bis zur vollständigen Bezahlung
-        /// aller Forderungen unser Eigentum. 
+        /// The goods remain our property until full
+        /// payment of all claims.
         /// </summary>
         WEV,
 
         /// <summary>
-        /// Die Ware bleibt bis zur vollständigen Bezahlung
-        /// unser Eigentum. Dies gilt auch im Falle der
-        /// Weiterveräußerung oder -verarbeitung der Ware.
+        /// The goods remain our property until full
+        /// payment has been made. This also applies in the event of
+        /// resale or further processing of the goods.
         /// </summary>
         VEV,
 
         /// <summary>
-        /// Es ergeben sich Entgeltminderungen auf Grund von
-        /// Rabatt- und Bonusvereinbarungen. 
+        /// Price reductions result from
+        /// discount and bonus agreements.
         /// </summary>
         ST1,
 
         /// <summary>
-        /// Entgeltminderungen ergeben sich aus unseren
-        /// aktuellen Rahmen- und Konditionsvereinbarungen. 
+        /// Price reductions result from our
+        /// current framework and terms agreements.
         /// </summary>
         ST2,
 
         /// <summary>
-        /// Es bestehen Rabatt- oder Bonusvereinbarungen.
+        /// Discount or bonus agreements exist.
         /// </summary>
         ST3        
     }
