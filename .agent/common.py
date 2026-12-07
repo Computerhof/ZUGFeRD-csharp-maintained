@@ -17,7 +17,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 AGENT_DIR = ROOT / ".agent"
 OUT_DIR = Path(os.environ.get("AGENT_OUT", ROOT / ".agent-out"))
-STATE_MARKER = "monatspruefung-state:v1"
+LABEL = "monthly-check"
+STATE_MARKER = "monthly-check-state:v1"
 STATE_RE = re.compile(r"<!-- " + re.escape(STATE_MARKER) + r" ([A-Za-z0-9+/=]+) -->")
 BOT_LOGIN = "github-actions[bot]"
 USER_AGENT = "zugferd-csharp-maintained-monthly-check"

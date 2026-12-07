@@ -2,7 +2,7 @@
 # Triggers: schedule and manual dispatch only. Never add pull_request, pull_request_target, issues,
 # issue_comment or any other event that people outside the repository can cause.
 # Result: exactly one issue per run. The agent never pushes, merges or changes code.
-name: Monatsprüfung
+name: Monthly check
 
 on:
   schedule:
@@ -12,11 +12,11 @@ on:
 permissions: {}
 
 concurrency:
-  group: monatspruefung
+  group: monthly-check
   cancel-in-progress: false
 
 jobs:
-  pruefen:
+  check:
     if: github.repository == 'Computerhof/ZUGFeRD-csharp-maintained' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
