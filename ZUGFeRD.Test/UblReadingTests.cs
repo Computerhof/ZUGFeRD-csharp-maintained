@@ -126,5 +126,111 @@ namespace s2industries.ZUGFeRD.Test
             Assert.IsNotNull(desc.SpecifiedProcuringProject);
             Assert.AreEqual("PRJ-7", desc.SpecifiedProcuringProject.ID);
         }
+
+
+        private InvoiceDescriptor _LoadWith(string anchor, string insertBefore)
+        {
+            string path = _makeSurePathIsCrossPlatformCompatible(@"..\..\..\..\demodata\xRechnung\xRechnung UBL.xml");
+            string xml = File.ReadAllText(path, Encoding.UTF8).Replace("\r\n", "\n");
+            int at = xml.IndexOf(anchor, System.StringComparison.Ordinal);
+            Assert.IsGreaterThan(0, at, "sample must contain the anchor " + anchor);
+            xml = xml.Insert(at, insertBefore);
+            using (MemoryStream stream = new MemoryStream(Encoding.UTF8.GetBytes(xml)))
+            {
+                return InvoiceDescriptor.Load(stream);
+            }
+        }
+
+
+        [TestMethod]
+        public void PayeeNameIsReadFromPartyName()
+        {
+            // BR-17: the payee name (BT-59) is in cac:PartyName, the payee has no cac:PartyLegalEntity/cbc:RegistrationName
+            InvoiceDescriptor desc = _LoadWith("   <cac:PaymentMeans>",
+                "   <cac:PayeeParty>\n" +
+                "      <cac:PartyName><cbc:Name>Beispiel Factoring GmbH</cbc:Name></cac:PartyName>\n" +
+                "   </cac:PayeeParty>\n");
+            Assert.IsNotNull(desc.Payee);
+            Assert.AreEqual("Beispiel Factoring GmbH", desc.Payee.Name);
+            StringAssert.Contains(_SaveAsCii(desc), "<ram:Name>Beispiel Factoring GmbH</ram:Name>");
+        }
+
+
+        [TestMethod]
+        public void RegistrationNameStillWinsOverPartyName()
+        {
+            InvoiceDescriptor desc = _LoadWith("   <cac:PaymentMeans>",
+                "   <cac:PayeeParty>\n" +
+                "      <cac:PartyName><cbc:Name>Handelsname</cbc:Name></cac:PartyName>\n" +
+                "      <cac:PartyLegalEntity><cbc:RegistrationName>Eingetragener Name</cbc:RegistrationName></cac:PartyLegalEntity>\n" +
+                "   </cac:PayeeParty>\n");
+            Assert.AreEqual("Eingetragener Name", desc.Payee.Name);
+        }
+
+
+        [TestMethod]
+        public void TaxRepresentativeNameAndVatIdAreRead()
+        {
+            // BR-18 / BR-56: name (BT-62) and VAT identifier (BT-63) of the seller's tax representative
+            InvoiceDescriptor desc = _LoadWith("   <cac:PaymentMeans>",
+                "   <cac:TaxRepresentativeParty>\n" +
+                "      <cac:PartyName><cbc:Name>Beispiel Steuervertretung GmbH</cbc:Name></cac:PartyName>\n" +
+                "      <cac:PostalAddress>\n" +
+                "         <cbc:StreetName>Musterweg 1</cbc:StreetName>\n" +
+                "         <cbc:CityName>Musterstadt</cbc:CityName>\n" +
+                "         <cbc:PostalZone>12345</cbc:PostalZone>\n" +
+                "         <cac:Country><cbc:IdentificationCode>DE</cbc:IdentificationCode></cac:Country>\n" +
+                "      </cac:PostalAddress>\n" +
+                "      <cac:PartyTaxScheme>\n" +
+                "         <cbc:CompanyID>DE999999999</cbc:CompanyID>\n" +
+                "         <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>\n" +
+                "      </cac:PartyTaxScheme>\n" +
+                "   </cac:TaxRepresentativeParty>\n");
+            Assert.IsNotNull(desc.SellerTaxRepresentative);
+            Assert.AreEqual("Beispiel Steuervertretung GmbH", desc.SellerTaxRepresentative.Name);
+            Assert.HasCount(1, desc.SellerTaxRepresentativeTaxRegistration);
+            Assert.AreEqual("DE999999999", desc.SellerTaxRepresentativeTaxRegistration[0].No);
+            Assert.AreEqual(TaxRegistrationSchemeID.VA, desc.SellerTaxRepresentativeTaxRegistration[0].SchemeID);
+
+            string cii = _SaveAsCii(desc);
+            StringAssert.Contains(cii, "<ram:Name>Beispiel Steuervertretung GmbH</ram:Name>");
+            StringAssert.Contains(cii, "DE999999999");
+        }
+
+
+        [TestMethod]
+        public void DocumentReferenceWithoutTypeCodeIsSupportingDocument()
+        {
+            // without cbc:DocumentTypeCode an additional document reference is a supporting document (BT-122) = 916
+            InvoiceDescriptor desc = _LoadWith("   <cac:ProjectReference>",
+                "   <cac:AdditionalDocumentReference>\n" +
+                "      <cbc:ID>Anlage-1</cbc:ID>\n" +
+                "   </cac:AdditionalDocumentReference>\n" +
+                "   <cac:AdditionalDocumentReference>\n" +
+                "      <cbc:ID>Objekt-7</cbc:ID>\n" +
+                "      <cbc:DocumentTypeCode>130</cbc:DocumentTypeCode>\n" +
+                "   </cac:AdditionalDocumentReference>\n");
+            Assert.HasCount(2, desc.AdditionalReferencedDocuments);
+            Assert.AreEqual(AdditionalReferencedDocumentTypeCode.ReferenceDocument, desc.AdditionalReferencedDocuments[0].TypeCode);
+            Assert.AreEqual(AdditionalReferencedDocumentTypeCode.InvoiceDataSheet, desc.AdditionalReferencedDocuments[1].TypeCode);
+            StringAssert.Contains(_SaveAsCii(desc), "<ram:TypeCode>916</ram:TypeCode>");
+        }
+
+
+        [TestMethod]
+        public void LineDocumentReferenceStaysOnItsLine()
+        {
+            InvoiceDescriptor desc = _LoadWith("      <cac:Item>\n         <cbc:Description>Leimbinder",
+                "      <cac:DocumentReference>\n" +
+                "         <cbc:ID>Ref-Pos-0</cbc:ID>\n" +
+                "      </cac:DocumentReference>\n");
+            var lines = desc.GetTradeLineItems();
+            Assert.HasCount(1, lines[0].GetAdditionalReferencedDocuments());
+            Assert.AreEqual("Ref-Pos-0", lines[0].GetAdditionalReferencedDocuments()[0].ID);
+            for (int i = 1; i < lines.Count; i++)
+            {
+                Assert.IsEmpty(lines[i].GetAdditionalReferencedDocuments(), $"line {i} must not get the reference of line 0");
+            }
+        }
     }
 }

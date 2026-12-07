@@ -198,6 +198,14 @@ namespace s2industries.ZUGFeRD
             }
             
             retval.SellerTaxRepresentative = _nodeAsParty(doc.DocumentElement, "//cac:TaxRepresentativeParty", nsmgr);
+            foreach (XmlNode node in doc.SelectNodes("//cac:TaxRepresentativeParty/cac:PartyTaxScheme", nsmgr)) // BT-63
+            {
+                string id = XmlUtils.NodeAsString(node, "./cbc:CompanyID", nsmgr);
+                if (!String.IsNullOrWhiteSpace(id))
+                {
+                    retval.AddSellerTaxRepresentativeTaxRegistration(id, UBLTaxRegistrationSchemeIDMapper.Map(XmlUtils.NodeAsString(node, "./cac:TaxScheme/cbc:ID", nsmgr)));
+                }
+            }
 
             //Get all referenced and embedded documents (BG-24)
             // TODO //XmlNodeList referencedDocNodes = doc.SelectNodes(".//ram:ApplicableHeaderTradeAgreement/ram:AdditionalReferencedDocument", nsmgr);
@@ -474,7 +482,8 @@ namespace s2industries.ZUGFeRD
                 {
                     ID = XmlUtils.NodeAsString(node, ".//cbc:ID", nsmgr),
                     ReferenceTypeCode = EnumExtensions.StringToNullableEnum<ReferenceTypeCodes>(XmlUtils.NodeAsString(node, ".//cbc:ID/@schemeID", nsmgr)),
-                    TypeCode = EnumExtensions.StringToEnum<AdditionalReferencedDocumentTypeCode>(XmlUtils.NodeAsString(node, ".//cbc:DocumentTypeCode", nsmgr)),
+                    // without DocumentTypeCode the reference is a supporting document (BT-122), code 916
+                    TypeCode = EnumExtensions.StringToNullableEnum<AdditionalReferencedDocumentTypeCode>(XmlUtils.NodeAsString(node, ".//cbc:DocumentTypeCode", nsmgr)) ?? AdditionalReferencedDocumentTypeCode.ReferenceDocument,
                     Name = XmlUtils.NodeAsString(node, ".//cbc:DocumentDescription", nsmgr)
                 };
 
@@ -613,13 +622,14 @@ namespace s2industries.ZUGFeRD
             }
 
             // Read AdditionalReferencedDocument
-            foreach (XmlNode node in tradeLineItem.SelectNodes("//cac:DocumentReference", nsmgr))
+            foreach (XmlNode node in tradeLineItem.SelectNodes("./cac:DocumentReference", nsmgr))
             {
                 AdditionalReferencedDocument document = new AdditionalReferencedDocument()
                 {
                     ID = XmlUtils.NodeAsString(node, ".//cbc:ID", nsmgr),
                     ReferenceTypeCode = EnumExtensions.StringToNullableEnum<ReferenceTypeCodes>(XmlUtils.NodeAsString(node, ".//cbc:ID/@schemeID", nsmgr)),
-                    TypeCode = EnumExtensions.StringToEnum<AdditionalReferencedDocumentTypeCode>(XmlUtils.NodeAsString(node, ".//cbc:DocumentTypeCode", nsmgr)),
+                    // without DocumentTypeCode the reference is a supporting document (BT-122), code 916
+                    TypeCode = EnumExtensions.StringToNullableEnum<AdditionalReferencedDocumentTypeCode>(XmlUtils.NodeAsString(node, ".//cbc:DocumentTypeCode", nsmgr)) ?? AdditionalReferencedDocumentTypeCode.ReferenceDocument,
                     Name = XmlUtils.NodeAsString(node, ".//cbc:DocumentDescription", nsmgr)
                 };
 
@@ -856,6 +866,11 @@ namespace s2industries.ZUGFeRD
                 retval.GlobalID = new GlobalID();
             }
             retval.Name = XmlUtils.NodeAsString(node, "cac:PartyLegalEntity/cbc:RegistrationName", nsmgr);
+            if (String.IsNullOrWhiteSpace(retval.Name))
+            {
+                // payee (BT-59) and tax representative (BT-62) carry their name only in cac:PartyName
+                retval.Name = XmlUtils.NodeAsString(node, "cac:PartyName/cbc:Name", nsmgr);
+            }
             retval.SpecifiedLegalOrganization = _nodeAsLegalOrganization(node, "cac:PartyLegalEntity", nsmgr);
 
             if (string.IsNullOrWhiteSpace(retval.Description))

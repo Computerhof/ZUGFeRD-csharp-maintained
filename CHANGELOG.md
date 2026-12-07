@@ -6,6 +6,14 @@ only in `Directory.Build.props`. Releases are Git tags `vX.Y.Z`. History of the 
 
 ## [Unreleased]
 
+### Fixed
+- UBL reading: the payee name (BT-59, BR-17) and the tax representative's name (BT-62, BR-18) are taken from
+  `cac:PartyName` when the party has no `cac:PartyLegalEntity/cbc:RegistrationName`; the tax representative's VAT
+  identifier (BT-63, BR-56) is read from `cac:PartyTaxScheme`. (#7)
+- UBL reading: an additional document reference without `cbc:DocumentTypeCode` gets type code `916` (supporting
+  document) instead of an invalid default, which broke CII-DT-018/021/022 after writing CII. (#7)
+- UBL reading: document references of an invoice line are no longer copied to every line (absolute XPath).
+
 ### Changed
 - Release workflow builds all target frameworks before packing (the first run of `v18.1.0` failed with NU5026 and
   published nothing) and can publish an existing tag again by manual start.
