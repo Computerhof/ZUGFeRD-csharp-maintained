@@ -26,19 +26,19 @@ namespace s2industries.ZUGFeRD
 {    
     internal class InvoiceCommentConstants
     {
-        internal static string IncludedSupplyChainTradeLineItemComment = "Artikelposition";
-        internal static string NetPriceProductTradePriceComment = "Nettopreis";
-        internal static string SpecifiedTradeSettlementLineMonetarySummationComment = "Gesamtsummierung pro Position";
-        internal static string ApplicableHeaderTradeAgreementComment = "Formulardaten wie Käufer, Verkäufer etc.";
-        internal static string BuyerReferenceComment = "Ihr Zeichen bzw. Leitweg-Id";
-        internal static string SellerTradePartyComment = "Verkäufer";
-        internal static string BuyerTradePartyComment = "Käufer";
-        internal static string BuyerOrderReferencedDocumentComment = "Bestelldokument";
-        internal static string ApplicableHeaderTradeDeliveryComment = "Lieferdaten samt abw. Lieferadresse";
-        internal static string DespatchAdviceReferencedDocumentComment = "Lieferschein";
-        internal static string ApplicableHeaderTradeSettlementComment = "Dokumentdaten";
-        internal static string SpecifiedTradeSettlementPaymentMeansComment = "Zahlungsart mit Zahlungsinfo";
-        internal static string ApplicableTradeTaxComment = "Steuerposition pro Steuersatz für Dokument";
-        internal static string SpecifiedTradeSettlementHeaderMonetarySummationComment = "Gesamtsummierung des Dokumentes";
+        internal static string IncludedSupplyChainTradeLineItemComment = "Line item";
+        internal static string NetPriceProductTradePriceComment = "Net price";
+        internal static string SpecifiedTradeSettlementLineMonetarySummationComment = "Line totals";
+        internal static string ApplicableHeaderTradeAgreementComment = "Agreement data such as buyer, seller etc.";
+        internal static string BuyerReferenceComment = "Buyer reference or Leitweg-ID";
+        internal static string SellerTradePartyComment = "Seller";
+        internal static string BuyerTradePartyComment = "Buyer";
+        internal static string BuyerOrderReferencedDocumentComment = "Purchase order";
+        internal static string ApplicableHeaderTradeDeliveryComment = "Delivery data including a different delivery address";
+        internal static string DespatchAdviceReferencedDocumentComment = "Delivery note";
+        internal static string ApplicableHeaderTradeSettlementComment = "Document data";
+        internal static string SpecifiedTradeSettlementPaymentMeansComment = "Payment means with payment details";
+        internal static string ApplicableTradeTaxComment = "Tax breakdown per tax rate for the document";
+        internal static string SpecifiedTradeSettlementHeaderMonetarySummationComment = "Document totals";
     }
 }

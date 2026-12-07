@@ -308,7 +308,7 @@ namespace s2industries.ZUGFeRD.Test
 
             Assert.IsFalse(result.IsValid);
             Assert.IsTrue(result.Messages.Any(message => message.Contains(
-                "monetarySummation.duePayable Message: Berechneter Wert ist[", StringComparison.Ordinal)));
+                "monetarySummation.duePayable Message: Calculated value is[", StringComparison.Ordinal)));
         }
 
 
