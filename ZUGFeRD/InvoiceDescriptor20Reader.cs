@@ -667,17 +667,9 @@ namespace s2industries.ZUGFeRD
             string lineOne = XmlUtils.NodeAsString(node, "ram:PostalTradeAddress/ram:LineOne", nsmgr);
             string lineTwo = XmlUtils.NodeAsString(node, "ram:PostalTradeAddress/ram:LineTwo", nsmgr);
 
-            if (!String.IsNullOrWhiteSpace(lineTwo))
-            {
-                retval.Street2 = lineOne;
-                retval.ContactName = lineOne;
-                retval.Street = lineTwo;
-            }
-            else
-            {
-                retval.Street = lineOne;
-                retval.Street2 = null;
-            }
+            // EN 16931: LineOne = street (BT-35, BT-50, BT-64, BT-75), LineTwo = additional line (BT-36, BT-51, BT-65, BT-76)
+            retval.Street = lineOne;
+            retval.Street2 = String.IsNullOrWhiteSpace(lineTwo) ? null : lineTwo;
 
             retval.AddressLine3 = XmlUtils.NodeAsString(node, "ram:PostalTradeAddress/ram:LineThree", nsmgr);
             retval.CountrySubdivisionName = XmlUtils.NodeAsString(node, "ram:PostalTradeAddress/ram:CountrySubDivisionName", nsmgr);

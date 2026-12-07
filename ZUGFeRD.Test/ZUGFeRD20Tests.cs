@@ -384,7 +384,7 @@ namespace s2industries.ZUGFeRD.Test
 
             InvoiceDescriptor loadedInvoice = InvoiceDescriptor.Load(ms);
             Assert.AreEqual("Test", loadedInvoice.Invoicee.Name);
-            Assert.AreEqual("Max Mustermann", loadedInvoice.Invoicee.ContactName);
+            Assert.AreEqual("Max Mustermann", loadedInvoice.Invoicee.Street2); // contact name is written as the additional address line (BT-36 etc.)
             Assert.AreEqual("83022", loadedInvoice.Invoicee.Postcode);
             Assert.AreEqual("Rosenheim", loadedInvoice.Invoicee.City);
             Assert.AreEqual("Münchnerstraße 123", loadedInvoice.Invoicee.Street);
@@ -701,7 +701,7 @@ namespace s2industries.ZUGFeRD.Test
             Assert.AreEqual(GlobalIDSchemeIdentifiers.DUNS, loadedInvoice.ShipTo.GlobalID.SchemeID);
             Assert.AreEqual("789", loadedInvoice.ShipTo.GlobalID.ID);
             Assert.AreEqual("Ship To", loadedInvoice.ShipTo.Name);
-            Assert.AreEqual("Max Mustermann", loadedInvoice.ShipTo.ContactName);
+            Assert.AreEqual("Max Mustermann", loadedInvoice.ShipTo.Street2); // contact name is written as the additional address line (BT-36 etc.)
             Assert.AreEqual("Münchnerstr. 55", loadedInvoice.ShipTo.Street);
             Assert.AreEqual("83022", loadedInvoice.ShipTo.Postcode);
             Assert.AreEqual("Rosenheim", loadedInvoice.ShipTo.City);
@@ -711,7 +711,7 @@ namespace s2industries.ZUGFeRD.Test
             Assert.AreEqual(GlobalIDSchemeIdentifiers.DUNS, loadedInvoice.ShipFrom.GlobalID.SchemeID);
             Assert.AreEqual("789", loadedInvoice.ShipFrom.GlobalID.ID);
             Assert.AreEqual("Ship From", loadedInvoice.ShipFrom.Name);
-            Assert.AreEqual("Eva Musterfrau", loadedInvoice.ShipFrom.ContactName);
+            Assert.AreEqual("Eva Musterfrau", loadedInvoice.ShipFrom.Street2); // contact name is written as the additional address line (BT-36 etc.)
             Assert.AreEqual("Alpenweg 5", loadedInvoice.ShipFrom.Street);
             Assert.AreEqual("83022", loadedInvoice.ShipFrom.Postcode);
             Assert.AreEqual("Rosenheim", loadedInvoice.ShipFrom.City);
@@ -741,7 +741,7 @@ namespace s2industries.ZUGFeRD.Test
 
 
             Assert.AreEqual("Test", loadedInvoice.Invoicee.Name);
-            Assert.AreEqual("Max Mustermann", loadedInvoice.Invoicee.ContactName);
+            Assert.AreEqual("Max Mustermann", loadedInvoice.Invoicee.Street2); // contact name is written as the additional address line (BT-36 etc.)
             Assert.AreEqual("83022", loadedInvoice.Invoicee.Postcode);
             Assert.AreEqual("Rosenheim", loadedInvoice.Invoicee.City);
             Assert.AreEqual("Münchnerstraße 123", loadedInvoice.Invoicee.Street);
@@ -750,7 +750,7 @@ namespace s2industries.ZUGFeRD.Test
             Assert.AreEqual(CountryCodes.DE, loadedInvoice.Invoicee.Country);
 
             Assert.AreEqual("Test", loadedInvoice.Payee.Name);
-            Assert.AreEqual("Max Mustermann", loadedInvoice.Payee.ContactName);
+            Assert.AreEqual("Max Mustermann", loadedInvoice.Payee.Street2); // contact name is written as the additional address line (BT-36 etc.)
             Assert.AreEqual("83022", loadedInvoice.Payee.Postcode);
             Assert.AreEqual("Rosenheim", loadedInvoice.Payee.City);
             Assert.AreEqual("Münchnerstraße 123", loadedInvoice.Payee.Street);

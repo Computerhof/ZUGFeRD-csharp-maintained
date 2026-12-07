@@ -1957,8 +1957,9 @@ namespace s2industries.ZUGFeRD
             {
                 writer.WriteStartElement("ram", "PostalTradeAddress");
                 writer.WriteOptionalElementString("ram", "PostcodeCode", party.Postcode); // buyer: BT-53
-                string lineOneValue = !string.IsNullOrWhiteSpace(party.Street2) ? party.Street2 : (!string.IsNullOrWhiteSpace(party.ContactName) ? party.ContactName : party.Street);
-                string lineTwoValue = (!string.IsNullOrWhiteSpace(party.Street2) || !string.IsNullOrWhiteSpace(party.ContactName)) ? party.Street : null;
+                string lineOneValue = party.Street; // EN 16931: street first (BT-35, BT-50, ...)
+                // additional line (BT-36, BT-51, ...); without one, the contact name keeps its former place in the address
+                string lineTwoValue = !string.IsNullOrWhiteSpace(party.Street2) ? party.Street2 : party.ContactName;
                 writer.WriteOptionalElementString("ram", "LineOne", lineOneValue); // buyer: BT-50
                 writer.WriteOptionalElementString("ram", "LineTwo", lineTwoValue); // buyer: BT-51
                 writer.WriteOptionalElementString("ram", "LineThree", party.AddressLine3); // buyer: BT-163

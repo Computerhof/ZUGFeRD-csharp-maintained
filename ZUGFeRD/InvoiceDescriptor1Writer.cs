@@ -952,8 +952,9 @@ namespace s2industries.ZUGFeRD
             _writeOptionalContact(writer, "ram", "DefinedTradeContact", Contact);
             writer.WriteStartElement("ram", "PostalTradeAddress");
             writer.WriteOptionalElementString("ram", "PostcodeCode", Party.Postcode);
-            string lineOneValue = !string.IsNullOrWhiteSpace(Party.Street2) ? Party.Street2 : (!string.IsNullOrWhiteSpace(Party.ContactName) ? Party.ContactName : Party.Street);
-            string lineTwoValue = (!string.IsNullOrWhiteSpace(Party.Street2) || !string.IsNullOrWhiteSpace(Party.ContactName)) ? Party.Street : null;
+            string lineOneValue = Party.Street; // EN 16931: street first (BT-35, BT-50, ...)
+            // additional line (BT-36, BT-51, ...); without one, the contact name keeps its former place in the address
+            string lineTwoValue = !string.IsNullOrWhiteSpace(Party.Street2) ? Party.Street2 : Party.ContactName;
             writer.WriteOptionalElementString("ram", "LineOne", lineOneValue);
             writer.WriteOptionalElementString("ram", "LineTwo", lineTwoValue);
             writer.WriteOptionalElementString("ram", "CityName", Party.City);
