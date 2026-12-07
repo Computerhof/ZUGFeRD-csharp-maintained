@@ -6,6 +6,10 @@ only in `Directory.Build.props`. Releases are Git tags `vX.Y.Z`. History of the 
 
 ## [Unreleased]
 
+### Added
+- Tests: all 65 official ZUGFeRD 2.4 (Factur-X 1.08) samples are read (version, profile, invoice number), and the
+  written CII (EN 16931 and EXTENDED) is valid against the Factur-X 1.08 schema. (#8)
+
 ### Fixed
 - UBL reading: the payee name (BT-59, BR-17) and the tax representative's name (BT-62, BR-18) are taken from
   `cac:PartyName` when the party has no `cac:PartyLegalEntity/cbc:RegistrationName`; the tax representative's VAT
