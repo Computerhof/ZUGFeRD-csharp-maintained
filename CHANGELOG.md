@@ -6,6 +6,8 @@ only in `Directory.Build.props`. Releases are Git tags `vX.Y.Z`. History of the 
 
 ## [Unreleased]
 
+## [18.2.0] - 2026-12-07
+
 ### Changed
 - **Texts in English:** validation messages of `InvoiceValidator` (e.g. "Calculated value is[...] but declared value
   is[...]"), the optional XML comments in written invoices (`InvoiceCommentConstants`), and the default exemption
