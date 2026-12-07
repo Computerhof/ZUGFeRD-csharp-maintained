@@ -2067,23 +2067,23 @@ namespace s2industries.ZUGFeRD
                 case TaxCategoryCodes.AD:
                     break;
                 case TaxCategoryCodes.AE:
-                    return "Umkehrung der Steuerschuldnerschaft";
+                    return "Reverse charge";
                 case TaxCategoryCodes.B:
                     break;
                 case TaxCategoryCodes.C:
                     break;
                 case TaxCategoryCodes.E:
-                    return "steuerbefreit";
+                    return "Exempt from tax";
                 case TaxCategoryCodes.G:
-                    return "freier Ausfuhrartikel, Steuer nicht erhoben";
+                    return "Free export item, tax not charged";
                 case TaxCategoryCodes.H:
                     break;
                 case TaxCategoryCodes.O:
-                    return "Dienstleistungen außerhalb des Steueranwendungsbereichs";
+                    return "Services outside scope of tax";
                 case TaxCategoryCodes.S:
                     return null; // don't write exemption reason for standard tax category code
                 case TaxCategoryCodes.Z:
-                    return "nach dem Nullsatz zu versteuernde Waren";
+                    return "Zero rated goods";
                 case TaxCategoryCodes.D:
                     break;
                 case TaxCategoryCodes.F:
@@ -2093,11 +2093,11 @@ namespace s2industries.ZUGFeRD
                 case TaxCategoryCodes.J:
                     break;
                 case TaxCategoryCodes.K:
-                    return "Kein Ausweis der Umsatzsteuer bei innergemeinschaftlichen Lieferungen";
+                    return "VAT exempt for EEA intra-community supply of goods and services";
                 case TaxCategoryCodes.L:
-                    return "IGIC (Kanarische Inseln)";
+                    return "Canary Islands general indirect tax";
                 case TaxCategoryCodes.M:
-                    return "IPSI (Ceuta/Melilla)";
+                    return "Tax for production, services and importation in Ceuta and Melilla";
             }
 
             return null;

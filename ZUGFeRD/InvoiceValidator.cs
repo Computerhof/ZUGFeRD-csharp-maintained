@@ -167,7 +167,7 @@ namespace s2industries.ZUGFeRD
                 if (Math.Abs(taxDeviation) > 1m)
                 {
                     retval.Messages.Add(String.Format(
-                        "BR-CO-17: Berechneter Steuerbetrag ist[{0:0.0000}] aber vorhandener Steuerbetrag ist[{1:0.0000}] bei Bemessungsgrundlage[{2:0.0000}] und Steuersatz[{3:0.0000}]",
+                        "BR-CO-17: Calculated tax amount is[{0:0.0000}] but declared tax amount is[{1:0.0000}] for basis amount[{2:0.0000}] and tax rate[{3:0.0000}]",
                         expectedTaxAmount, tax.TaxAmount, tax.BasisAmount, tax.Percent));
                     retval.IsValid = false;
                 }
@@ -217,11 +217,11 @@ namespace s2industries.ZUGFeRD
             }
             else if (Math.Abs(taxTotal - descriptor.TaxTotalAmount.Value) < 0.01m)
             {
-                retval.Messages.Add(String.Format("trade.settlement.monetarySummation.taxTotal Message: Berechneter Wert ist wie vorhanden:[{0:0.0000}]", taxTotal));
+                retval.Messages.Add(String.Format("trade.settlement.monetarySummation.taxTotal Message: Calculated value matches the declared value:[{0:0.0000}]", taxTotal));
             }
             else
             {
-                retval.Messages.Add(String.Format("trade.settlement.monetarySummation.taxTotal Message: Berechneter Wert ist[{0:0.0000}] aber tatsächliche vorhander Wert ist[{1:0.0000}] | Actual value: {1:0.0000})", taxTotal, descriptor.TaxTotalAmount));
+                retval.Messages.Add(String.Format("trade.settlement.monetarySummation.taxTotal Message: Calculated value is[{0:0.0000}] but declared value is[{1:0.0000}]", taxTotal, descriptor.TaxTotalAmount));
                 retval.IsValid = false;
             }
 
@@ -232,11 +232,11 @@ namespace s2industries.ZUGFeRD
             }
             else if (Math.Abs(lineTotal - descriptor.LineTotalAmount.Value) < 0.01m)
             {
-                retval.Messages.Add(String.Format("trade.settlement.monetarySummation.lineTotal Message: Berechneter Wert ist wie vorhanden:[{0:0.0000}]", lineTotal));
+                retval.Messages.Add(String.Format("trade.settlement.monetarySummation.lineTotal Message: Calculated value matches the declared value:[{0:0.0000}]", lineTotal));
             }
             else
             {
-                retval.Messages.Add(String.Format("trade.settlement.monetarySummation.lineTotal Message: Berechneter Wert ist[{0:0.0000}] aber tatsächliche vorhander Wert ist[{1:0.0000}] | Actual value: {1:0.0000})", lineTotal, descriptor.LineTotalAmount));
+                retval.Messages.Add(String.Format("trade.settlement.monetarySummation.lineTotal Message: Calculated value is[{0:0.0000}] but declared value is[{1:0.0000}]", lineTotal, descriptor.LineTotalAmount));
                 retval.IsValid = false;
             }
 
@@ -247,11 +247,11 @@ namespace s2industries.ZUGFeRD
             }
             else if (Math.Abs(grandTotal - descriptor.GrandTotalAmount.Value) < 0.01m)
             {
-                retval.Messages.Add(String.Format("trade.settlement.monetarySummation.grandTotal Message: Berechneter Wert ist wie vorhanden:[{0:0.0000}]", grandTotal));
+                retval.Messages.Add(String.Format("trade.settlement.monetarySummation.grandTotal Message: Calculated value matches the declared value:[{0:0.0000}]", grandTotal));
             }
             else
             {
-                retval.Messages.Add(String.Format("trade.settlement.monetarySummation.grandTotal Message: Berechneter Wert ist[{0:0.0000}] aber tatsächliche vorhander Wert ist[{1:0.0000}] | Actual value: {1:0.0000})", grandTotal, descriptor.GrandTotalAmount));
+                retval.Messages.Add(String.Format("trade.settlement.monetarySummation.grandTotal Message: Calculated value is[{0:0.0000}] but declared value is[{1:0.0000}]", grandTotal, descriptor.GrandTotalAmount));
                 retval.IsValid = false;
             }
 
@@ -265,11 +265,11 @@ namespace s2industries.ZUGFeRD
                 decimal expectedDuePayable = descriptor.GrandTotalAmount.Value - prepaid + rounding;
                 if (Math.Abs(expectedDuePayable - descriptor.DuePayableAmount.Value) < 0.01m)
                 {
-                    retval.Messages.Add(String.Format("trade.settlement.monetarySummation.duePayable Message: Berechneter Wert ist wie vorhanden:[{0:0.0000}]", expectedDuePayable));
+                    retval.Messages.Add(String.Format("trade.settlement.monetarySummation.duePayable Message: Calculated value matches the declared value:[{0:0.0000}]", expectedDuePayable));
                 }
                 else
                 {
-                    retval.Messages.Add(String.Format("trade.settlement.monetarySummation.duePayable Message: Berechneter Wert ist[{0:0.0000}] aber tatsächlicher vorhandener Wert ist[{1:0.0000}] | Actual value: {1:0.0000})", expectedDuePayable, descriptor.DuePayableAmount.Value));
+                    retval.Messages.Add(String.Format("trade.settlement.monetarySummation.duePayable Message: Calculated value is[{0:0.0000}] but declared value is[{1:0.0000}]", expectedDuePayable, descriptor.DuePayableAmount.Value));
                     retval.IsValid = false;
                 }
             }
@@ -282,11 +282,11 @@ namespace s2industries.ZUGFeRD
             }
             else if (Math.Abs(taxBasisTotal - descriptor.TaxBasisAmount.Value) < 0.01m)
             {
-                retval.Messages.Add(String.Format("trade.settlement.monetarySummation.taxBasisTotal Message: Berechneter Wert ist wie vorhanden:[{0:0.0000}]", taxBasisTotal));
+                retval.Messages.Add(String.Format("trade.settlement.monetarySummation.taxBasisTotal Message: Calculated value matches the declared value:[{0:0.0000}]", taxBasisTotal));
             }
             else
             {
-                retval.Messages.Add(String.Format("trade.settlement.monetarySummation.taxBasisTotal Message: Berechneter Wert ist[{0:0.0000}] aber tatsächlicher vorhandener Wert ist[{1:0.0000}] | Actual value: {1:0.0000})", taxBasisTotal, descriptor.TaxBasisAmount.Value));
+                retval.Messages.Add(String.Format("trade.settlement.monetarySummation.taxBasisTotal Message: Calculated value is[{0:0.0000}] but declared value is[{1:0.0000}]", taxBasisTotal, descriptor.TaxBasisAmount.Value));
                 retval.IsValid = false;
             }
 
@@ -294,21 +294,21 @@ namespace s2industries.ZUGFeRD
             // Optional declared totals are treated as zero when absent.
             if (Math.Abs(allowanceTotal - declaredAllowanceTotal) < 0.01m)
             {
-                retval.Messages.Add(String.Format("trade.settlement.monetarySummation.allowanceTotal  Message: Berechneter Wert ist wie vorhanden:[{0:0.0000}]", declaredAllowanceTotal));
+                retval.Messages.Add(String.Format("trade.settlement.monetarySummation.allowanceTotal  Message: Calculated value matches the declared value:[{0:0.0000}]", declaredAllowanceTotal));
             }
             else
             {
-                retval.Messages.Add(String.Format("BR-CO-11: trade.settlement.monetarySummation.allowanceTotal Message: Berechneter Wert ist[{0:0.0000}] aber tatsächlich vorhandener Wert ist[{1:0.0000}]", allowanceTotal, declaredAllowanceTotal));
+                retval.Messages.Add(String.Format("BR-CO-11: trade.settlement.monetarySummation.allowanceTotal Message: Calculated value is[{0:0.0000}] but declared value is[{1:0.0000}]", allowanceTotal, declaredAllowanceTotal));
                 retval.IsValid = false;
             }
 
             if (Math.Abs(chargeTotal - declaredChargeTotal) < 0.01m)
             {
-                retval.Messages.Add(String.Format("trade.settlement.monetarySummation.chargeTotal  Message: Berechneter Wert ist wie vorhanden:[{0:0.0000}]", declaredChargeTotal));
+                retval.Messages.Add(String.Format("trade.settlement.monetarySummation.chargeTotal  Message: Calculated value matches the declared value:[{0:0.0000}]", declaredChargeTotal));
             }
             else
             {
-                retval.Messages.Add(String.Format("BR-CO-12: trade.settlement.monetarySummation.chargeTotal Message: Berechneter Wert ist[{0:0.0000}] aber tatsächlich vorhandener Wert ist[{1:0.0000}]", chargeTotal, declaredChargeTotal));
+                retval.Messages.Add(String.Format("BR-CO-12: trade.settlement.monetarySummation.chargeTotal Message: Calculated value is[{0:0.0000}] but declared value is[{1:0.0000}]", chargeTotal, declaredChargeTotal));
                 retval.IsValid = false;
             }
 

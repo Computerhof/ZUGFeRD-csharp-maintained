@@ -7,6 +7,11 @@ only in `Directory.Build.props`. Releases are Git tags `vX.Y.Z`. History of the 
 ## [Unreleased]
 
 ### Changed
+- **Texts in English:** validation messages of `InvoiceValidator` (e.g. "Calculated value is[...] but declared value
+  is[...]"), the optional XML comments in written invoices (`InvoiceCommentConstants`), and the default exemption
+  reason written for tax categories AE, E, G, O, Z, K, L, M when none is set (UNCL 5305 names, e.g. "Reverse
+  charge"). Set `ExemptionReason` yourself if invoices need the text in another language.
+- Code comments and XML documentation of the original translated to English.
 - Monthly check in English: workflow `monthly-check.yml` (was `monatspruefung.yml`), issues "Monthly check YYYY-MM"
   with label `monthly-check`, report and messages in English, error class `SecretMissing` (was `SecretFehlt`),
   `docs/AGENT.md` translated. The state marker is now `monthly-check-state:v1`; no report with the old marker exists.
