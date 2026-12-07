@@ -6,6 +6,8 @@ only in `Directory.Build.props`. Releases are Git tags `vX.Y.Z`. History of the 
 
 ## [Unreleased]
 
+## [18.1.1] - 2026-12-07
+
 ### Added
 - Tests: all 65 official ZUGFeRD 2.4 (Factur-X 1.08) samples are read (version, profile, invoice number), and the
   written CII (EN 16931 and EXTENDED) is valid against the Factur-X 1.08 schema. (#8)
