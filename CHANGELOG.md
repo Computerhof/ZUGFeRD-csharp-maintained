@@ -6,6 +6,8 @@ only in `Directory.Build.props`. Releases are Git tags `vX.Y.Z`. History of the 
 
 ## [Unreleased]
 
+## [18.3.0] - 2026-12-16
+
 ### Added
 - `SubjectCodes`: all codes of UNTDID 4451 (contributed in stephanstapel/ZUGFeRD-csharp#934 by RaiTradim). The new codes
   are appended, so the numeric values of the existing codes stay the same.
