@@ -243,6 +243,11 @@ namespace s2industries.ZUGFeRD
         /// <summary>
         /// Order number (supplier)
         /// </summary>
-        VN
+        VN,
+
+        /// <summary>
+        /// Lot/batch number (UNTDID 1153 BT); appended at the end so the numeric values of the other codes stay the same
+        /// </summary>
+        BT
     }
 }
