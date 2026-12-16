@@ -6,6 +6,11 @@ only in `Directory.Build.props`. Releases are Git tags `vX.Y.Z`. History of the 
 
 ## [Unreleased]
 
+### Fixed
+- PDF: the embedded invoice XML and embedded fonts are complete zlib streams again, with the Adler-32 checksum at the
+  end. PDFsharp-extended 1.3.0 left it out; strict readers report such streams as damaged. Based on
+  stephanstapel/ZUGFeRD-csharp#950.
+
 ## [18.2.0] - 2026-12-07
 
 ### Changed
