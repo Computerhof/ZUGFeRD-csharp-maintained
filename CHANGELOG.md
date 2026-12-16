@@ -12,6 +12,9 @@ only in `Directory.Build.props`. Releases are Git tags `vX.Y.Z`. History of the 
 - `ReferenceTypeCodes.BT` (lot/batch number), appended at the end (contributed in stephanstapel/ZUGFeRD-csharp#989 by wh-spc).
 
 ### Fixed
+- PDF: the embedded invoice XML and embedded fonts are now complete zlib streams, with the Adler-32 checksum at the
+  end. PDFsharp-extended 1.3.0 left it out; strict readers report such streams as damaged. Based on
+  stephanstapel/ZUGFeRD-csharp#950.
 - CII: the SEPA mandate reference (BT-89, `DirectDebitMandateID`) was written in every `SpecifiedTradePaymentTerms` when
   there were several payment terms; it is now written once (Version 1 EXTENDED, 2.0 and 2.3). Contributed in
   stephanstapel/ZUGFeRD-csharp#910 by Dirksche, fixes stephanstapel/ZUGFeRD-csharp#907.

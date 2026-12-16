@@ -178,7 +178,7 @@ namespace s2industries.ZUGFeRD.PDF
                 xmlChecksum = BitConverter.ToString(hashBytes).Replace("-", "").ToUpperInvariant();
             }
 
-            var xmlFileEncodedBytes = PdfSharp.Pdf.Filters.Filtering.FlateDecode.Encode(xmlFileBytes);
+            var xmlFileEncodedBytes = ZLibEncoder.Encode(xmlFileBytes);
 
             PdfDictionary xmlParamsDict = new PdfDictionary();
             xmlParamsDict.Elements.Add("/CheckSum", new PdfLiteral($"<{xmlChecksum}>"));
@@ -425,7 +425,7 @@ namespace s2industries.ZUGFeRD.PDF
                     try
                     {
                         byte[] fontFileBytes = File.ReadAllBytes(match.FilePath);
-                        byte[] compressedBytes = PdfSharp.Pdf.Filters.Filtering.FlateDecode.Encode(fontFileBytes);
+                        byte[] compressedBytes = ZLibEncoder.Encode(fontFileBytes);
 
                         PdfDictionary fontFileStream = new PdfDictionary();
                         fontFileStream.CreateStream(compressedBytes);
