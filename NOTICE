@@ -8,3 +8,10 @@ Licensed under the Apache License, Version 2.0 (see LICENSE.txt).
 Modifications: Copyright 2026 chrive-solutions e.U.
 Modified files and the nature of the changes are listed in CHANGELOG.md and in the Git history of this repository.
 The original did not ship a NOTICE file; this file was added by the fork.
+
+ZUGFeRD / EN 16931:
+This software is an application of the ZUGFeRD specification published by FeRD (Forum elektronische Rechnung
+Deutschland, AWV e.V., https://www.ferd-net.de), which is based on the European standard EN 16931 (EN 16931-1 and
+CEN/TS 16931-2). It is reproduced with the permission of CEN and DIN as the copyright holders.
+Diese Software ist eine Anwendung der ZUGFeRD-Spezifikation des FeRD (AWV e.V.), die auf der Norm EN 16931 beruht
+(EN 16931-1 und CEN/TS 16931-2). Die Wiedergabe erfolgt mit Erlaubnis von CEN und DIN als Inhaber des Copyrights.

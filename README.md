@@ -11,6 +11,11 @@ This repository is a fork of [ZUGFeRD-csharp](https://github.com/stephanstapel/Z
 - **Issues are welcome.** Pull requests are reviewed, but without a response deadline (see `CONTRIBUTING.md`).
 - **Security reports** only privately, see `SECURITY.md`.
 - Credits: original work Copyright 2013-2026 Stephan Stapel / STwo Industries GmbH, see `NOTICE` and `LICENSE.txt`.
+- **Standards:** this library is an application of the ZUGFeRD specification of FeRD (AWV e.V.), which is based on
+  EN 16931; it is reproduced with the permission of CEN and DIN as the copyright holders (see `NOTICE`).
+- **Material in `documentation/`** (specifications, schemas, samples, code lists) comes from the original repository and
+  is copyright of its publishers (e.g. FeRD/AWV e.V., KoSIT). It is not covered by this repository's licence, except
+  where its publisher licenses it otherwise (FeRD: schemas and Schematron under Apache-2.0).
 
 ## Packages
 
