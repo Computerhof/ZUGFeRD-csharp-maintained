@@ -6,6 +6,16 @@ only in `Directory.Build.props`. Releases are Git tags `vX.Y.Z`. History of the 
 
 ## [Unreleased]
 
+### Added
+- `SubjectCodes`: all codes of UNTDID 4451 (contributed in stephanstapel/ZUGFeRD-csharp#934 by RaiTradim). The new codes
+  are appended, so the numeric values of the existing codes stay the same.
+- `ReferenceTypeCodes.BT` (lot/batch number), appended at the end (contributed in stephanstapel/ZUGFeRD-csharp#989 by wh-spc).
+
+### Fixed
+- CII: the SEPA mandate reference (BT-89, `DirectDebitMandateID`) was written in every `SpecifiedTradePaymentTerms` when
+  there were several payment terms; it is now written once (Version 1 EXTENDED, 2.0 and 2.3). Contributed in
+  stephanstapel/ZUGFeRD-csharp#910 by Dirksche, fixes stephanstapel/ZUGFeRD-csharp#907.
+
 ## [18.2.0] - 2026-12-07
 
 ### Changed
