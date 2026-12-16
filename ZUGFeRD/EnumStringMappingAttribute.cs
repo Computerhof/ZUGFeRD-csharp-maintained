@@ -22,12 +22,27 @@ using System.Text;
 
 namespace s2industries.ZUGFeRD
 {
+    /// <summary>
+    /// Maps an enum member to the string used for it in the XML.
+    /// </summary>
     [AttributeUsage(AttributeTargets.Field, AllowMultiple = false)]
     public class EnumStringValueAttribute : Attribute
     {
+        /// <summary>
+        /// The string written to and read from the XML for the enum member.
+        /// </summary>
         public string Value { get; }
+
+        /// <summary>
+        /// Further strings that are accepted when reading, but never written.
+        /// </summary>
         public string[] LegacyValues { get; }
 
+        /// <summary>
+        /// Creates the mapping.
+        /// </summary>
+        /// <param name="value">The string used in the XML for the enum member.</param>
+        /// <param name="legacyValues">Additional strings that are accepted when reading.</param>
         public EnumStringValueAttribute(string value, params string[] legacyValues)
         {
             Value = value;

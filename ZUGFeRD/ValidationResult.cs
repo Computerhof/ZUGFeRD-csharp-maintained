@@ -22,9 +22,19 @@ using System.Text;
 
 namespace s2industries.ZUGFeRD
 {
+    /// <summary>
+    /// Result of validating an invoice with <see cref="InvoiceValidator"/>.
+    /// </summary>
     public class ValidationResult
     {
+        /// <summary>
+        /// True if no validation problem was found.
+        /// </summary>
         public bool IsValid { get; set; } = false;
+
+        /// <summary>
+        /// Human-readable descriptions of the problems found during validation.
+        /// </summary>
         public List<string> Messages { get; set; } = new List<string>();
     }
 }

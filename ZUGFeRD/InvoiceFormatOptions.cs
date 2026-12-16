@@ -22,10 +22,24 @@ using System.Text;
 
 namespace s2industries.ZUGFeRD
 {
+    /// <summary>
+    /// Options that control how an invoice is written to XML. Use <see cref="InvoiceOptionsBuilder"/> to create them.
+    /// </summary>
     public sealed class InvoiceFormatOptions
     {
+        /// <summary>
+        /// Comments written at the beginning of the XML document; only written if <see cref="IncludeXmlComments"/> is set.
+        /// </summary>
         public List<string> XmlHeaderComments { get; set; } = new List<string>();
+
+        /// <summary>
+        /// Whether comments are written to the XML document.
+        /// </summary>
         public bool IncludeXmlComments { get; internal set; } = false;
+
+        /// <summary>
+        /// Whether characters that are not allowed in XML are removed from the text while writing.
+        /// </summary>
         public bool AutomaticallyCleanInvalidCharacters { get; internal set; } = false;
 
 

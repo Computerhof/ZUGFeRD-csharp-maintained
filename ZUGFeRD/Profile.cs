@@ -85,6 +85,9 @@ namespace s2industries.ZUGFeRD
     }
 
 
+    /// <summary>
+    /// Extension methods for <see cref="Profile"/>.
+    /// </summary>
     public static class ProfileExtensions
     {
         internal static Profile FromString(this Profile _, string s)
@@ -187,6 +190,11 @@ namespace s2industries.ZUGFeRD
         } // !EnumToString()
 
 
+        /// <summary>
+        /// Gets the profile name used in the XMP metadata of a ZUGFeRD PDF.
+        /// </summary>
+        /// <param name="profile">The profile.</param>
+        /// <returns>The XMP conformance level name, for example "EN 16931" for <see cref="Profile.Comfort"/>.</returns>
         public static string GetXMPName(this Profile profile)
         {
             switch (profile)

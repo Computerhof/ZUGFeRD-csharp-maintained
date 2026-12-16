@@ -25,6 +25,9 @@ using System.Text;
 //
 namespace s2industries.ZUGFeRD
 {
+    /// <summary>
+    /// Date or time function codes according to UN/EDIFACT data element 2475.
+    /// </summary>
     public enum DateTypeCodes
     {
         /// <summary>

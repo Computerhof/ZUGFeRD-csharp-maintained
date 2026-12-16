@@ -72,7 +72,10 @@ namespace s2industries.ZUGFeRD.PDF
             }
 
             byte[] bytes;
+            // TryUncompress() is no drop-in replacement: it only handles LZW/Flate, TryUnfilter() handles every filter PDFsharp knows.
+#pragma warning disable CS0618
             if (stream.TryUnfilter())
+#pragma warning restore CS0618
             {
                 bytes = stream.Value;
             }

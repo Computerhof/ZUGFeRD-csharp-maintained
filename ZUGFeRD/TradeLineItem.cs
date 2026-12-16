@@ -476,12 +476,20 @@ namespace s2industries.ZUGFeRD
         } // !GetTradeAllowanceCharges()
 
 
+        /// <summary>
+        /// Returns all trade allowances (discounts) of the trade line item
+        /// </summary>
+        /// <returns>List of trade allowances</returns>
         public IList<TradeAllowance> GetTradeAllowances()
         {
             return this.TradeAllowanceCharges.Where(s => s is TradeAllowance).Select(s => s as TradeAllowance).ToList();
         } // !GetTradeAllowances()
 
 
+        /// <summary>
+        /// Returns all trade charges (surcharges) of the trade line item
+        /// </summary>
+        /// <returns>List of trade charges</returns>
         public IList<TradeCharge> GetTradeCharges()
         {
             return this.TradeAllowanceCharges.Where(s => s is TradeCharge).Select(s => s as TradeCharge).ToList();
@@ -818,6 +826,10 @@ namespace s2industries.ZUGFeRD
         } // !AddDesignatedProductClassification()
 
 
+        /// <summary>
+        /// Checks if any designated product classifications exist
+        /// </summary>
+        /// <returns>True if designated product classifications exist, false otherwise</returns>
         public bool AnyDesignatedProductClassifications()
         {
             return this.DesignatedProductClassifications.Any();
@@ -871,6 +883,14 @@ namespace s2industries.ZUGFeRD
         } // !SetPackageQuantity()
 
 
+        /// <summary>
+        /// Sets the invoicing period of the trade line item.
+        ///
+        /// BT-134, BT-135
+        /// </summary>
+        /// <param name="billingPeriodStart">Start date of the invoicing period</param>
+        /// <param name="billingPeriodEnd">End date of the invoicing period</param>
+        /// <returns>This trade line item</returns>
         public TradeLineItem SetBillingPeriod(DateTime? billingPeriodStart, DateTime? billingPeriodEnd)
         {
             this.BillingPeriodStart = billingPeriodStart;
@@ -879,6 +899,13 @@ namespace s2industries.ZUGFeRD
         } // !SetBillingPeriod()
 
 
+        /// <summary>
+        /// Adds an additional product characteristic to the trade line item.
+        ///
+        /// BG-32
+        /// </summary>
+        /// <param name="description">Name of the characteristic</param>
+        /// <param name="value">Value of the characteristic</param>
         public void AddApplicableProductCharacteristic(string description, string value)
         {
             this.ApplicableProductCharacteristics.Add(new ApplicableProductCharacteristic()
