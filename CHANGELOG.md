@@ -6,6 +6,12 @@ only in `Directory.Build.props`. Releases are Git tags `vX.Y.Z`. History of the 
 
 ## [Unreleased]
 
+### Changed
+- `NOTICE` and README: statement that the library is an application of the ZUGFeRD specification (FeRD/AWV e.V.)
+  based on EN 16931, reproduced with the permission of CEN and DIN, as required by FeRD's terms of use; note on the
+  copyright of the material in `documentation/`.
+- The NuGet packages now contain the `NOTICE` file (Apache-2.0 section 4(d)); before, it was only in the repository.
+
 ## [18.3.0] - 2026-12-16
 
 ### Added

@@ -14,4 +14,8 @@
     <PackageProjectUrl>https://github.com/Computerhof/ZUGFeRD-csharp-maintained</PackageProjectUrl>
     <RepositoryUrl>https://github.com/Computerhof/ZUGFeRD-csharp-maintained</RepositoryUrl>
   </PropertyGroup>
+  <ItemGroup>
+    <!-- Apache-2.0 section 4(d) and the FeRD/CEN/DIN statement: NOTICE travels with every package. -->
+    <None Include="$(MSBuildThisFileDirectory)NOTICE" Pack="true" PackagePath="" Visible="false" />
+  </ItemGroup>
 </Project>
