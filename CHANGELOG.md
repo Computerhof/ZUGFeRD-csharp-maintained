@@ -11,6 +11,9 @@ only in `Directory.Build.props`. Releases are Git tags `vX.Y.Z`. History of the 
   are appended, so the numeric values of the existing codes stay the same.
 - `ReferenceTypeCodes.BT` (lot/batch number), appended at the end (contributed in stephanstapel/ZUGFeRD-csharp#989 by wh-spc).
 
+### Changed
+- XML documentation for all public members; the library projects build with warnings as errors (#9).
+
 ### Fixed
 - PDF: the embedded invoice XML and embedded fonts are now complete zlib streams, with the Adler-32 checksum at the
   end. PDFsharp-extended 1.3.0 left it out; strict readers report such streams as damaged. Based on

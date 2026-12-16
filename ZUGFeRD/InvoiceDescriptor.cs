@@ -1245,7 +1245,7 @@ namespace s2industries.ZUGFeRD
         /// <param name="taxTypeCode">VAT type code for document level charge</param>
         /// <param name="taxCategoryCode">VAT type code for document level charge</param>
         /// <param name="taxPercent">VAT rate for the charge</param>
-        /// <param name="reasonCode">Reason code for the chargee/param>
+        /// <param name="reasonCode">Reason code for the charge</param>
         [Obsolete("This function has a typo in the function name. Please use `AddTradeCharge` instead.", true)]
         public void AddTradeeCharge(decimal? basisAmount, CurrencyCodes currency, decimal actualAmount, decimal? chargePercentage, string reason, TaxTypes taxTypeCode, TaxCategoryCodes taxCategoryCode, decimal taxPercent, ChargeReasonCodes? reasonCode = null)
         {
@@ -1890,6 +1890,14 @@ namespace s2industries.ZUGFeRD
         } // !AnyTradeLineItems()
 
 
+        /// <summary>
+        /// Sets the invoicing period of the whole invoice.
+        ///
+        /// BT-73, BT-74
+        /// </summary>
+        /// <param name="billingPeriodStart">Start date of the invoicing period</param>
+        /// <param name="billingPeriodEnd">End date of the invoicing period</param>
+        /// <returns>This invoice descriptor</returns>
         public InvoiceDescriptor SetBillingPeriod(DateTime? billingPeriodStart, DateTime? billingPeriodEnd)
         {
             this.BillingPeriodStart = billingPeriodStart;
@@ -2119,6 +2127,10 @@ namespace s2industries.ZUGFeRD
         } // !GetLogisticsServiceCharges()
 
 
+        /// <summary>
+        /// Returns all additional referenced documents
+        /// </summary>
+        /// <returns>List of additional referenced documents</returns>
         public List<AdditionalReferencedDocument> GetAdditionalReferencedDocuments()
         {
             return this.AdditionalReferencedDocuments;

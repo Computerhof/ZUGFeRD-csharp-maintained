@@ -23,6 +23,9 @@ using System.Text;
 
 namespace s2industries.ZUGFeRD
 {
+    /// <summary>
+    /// Describes how a payment is expected to be or has been settled, including SEPA and card details.
+    /// </summary>
     public class PaymentMeans
     {
         /// <summary>

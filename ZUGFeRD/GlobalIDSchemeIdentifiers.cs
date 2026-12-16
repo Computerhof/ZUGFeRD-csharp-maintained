@@ -25,6 +25,9 @@ using System.Text;
 //
 namespace s2industries.ZUGFeRD
 {
+    /// <summary>
+    /// Identifier schemes of the ISO/IEC 6523 International Code Designator (ICD) list.
+    /// </summary>
     public enum GlobalIDSchemeIdentifiers
     {
         /// <summary>

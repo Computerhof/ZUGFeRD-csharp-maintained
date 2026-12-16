@@ -42,6 +42,9 @@ namespace s2industries.ZUGFeRD
     /// </summary>
     public class TradeCharge : AbstractTradeAllowanceCharge
     {
+        /// <summary>
+        /// Creates a trade charge (a surcharge; the charge indicator is true).
+        /// </summary>
         public TradeCharge()
         {
             this.ChargeIndicator = true;

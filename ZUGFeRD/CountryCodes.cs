@@ -24,6 +24,9 @@ using System.Text;
 
 namespace s2industries.ZUGFeRD
 {
+    /// <summary>
+    /// Country codes according to ISO 3166-1 alpha-2.
+    /// </summary>
     public enum CountryCodes
     {
         /// <summary>

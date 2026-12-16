@@ -52,6 +52,9 @@ namespace s2industries.ZUGFeRD
         public GlobalIDSchemeIdentifiers? SchemeID { get; set; }
 
 
+        /// <summary>
+        /// Creates an empty global ID: empty <see cref="ID"/> and no scheme.
+        /// </summary>
         public GlobalID()
         {
             this.ID = String.Empty;
@@ -59,6 +62,11 @@ namespace s2industries.ZUGFeRD
         } // !GlobalID()
 
 
+        /// <summary>
+        /// Creates a global ID with the given scheme and identifier.
+        /// </summary>
+        /// <param name="schemeID">The identifier scheme (ISO/IEC 6523).</param>
+        /// <param name="ID">The identifier within that scheme.</param>
         public GlobalID(GlobalIDSchemeIdentifiers? schemeID, string ID)
         {
             this.ID = ID;
