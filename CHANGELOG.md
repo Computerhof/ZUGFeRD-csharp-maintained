@@ -6,9 +6,22 @@ only in `Directory.Build.props`. Releases are Git tags `vX.Y.Z`. History of the 
 
 ## [Unreleased]
 
+## [19.0.0] - 2026-12-21
+
+Major version: ZUGFeRD 2.6 groundwork (#8) and fixes for values that were invented when reading.
+
+### Upgrading from 18.x
+- `TradeLineItem.BilledQuantity` and `TradeLineItem.NetUnitPrice` are `decimal?`: add `.Value` or `?? 0m` where a
+  `decimal` is needed, and decide how a missing quantity or price (GROUP lines) is shown or processed.
+- Codes that are missing in an invoice are now `null` instead of the first value of the code list (reason codes of
+  allowances and charges, accounting account type code, type code of additional referenced documents, UBL line VAT
+  category). Code that relied on the invented value must handle `null`.
+- `_InvoiceReferencedDocuments`, `_ReceivableSpecifiedTradeAccountingAccounts` and `AddTradeeCharge` are gone; use the
+  Add/Get methods and `AddTradeCharge`.
+
 ### Added
 - Schemas and Schematron of ZUGFeRD 2.6.0 / Factur-X 1.10.0 in `documentation/zugferd260` (Apache-2.0 per FeRD's terms
-  of use). The tests check that invoices written in BASIC WL, BASIC, EN 16931, XRechnung and EXTENDED are valid against
+  of use). The tests check that invoices written in all profiles (MINIMUM to EXTENDED, XRechnung) are valid against
   them (#8).
 
 ### Removed
@@ -23,7 +36,9 @@ only in `Directory.Build.props`. Releases are Git tags `vX.Y.Z`. History of the 
   value was read as 0 and written back as quantity 0 with an empty `unitCode` and net price 0.00, which is invalid
   against ZUGFeRD 2.6. Now an absent value stays `null` and is not written (CII 1.0, 2.0, 2.x). UBL requires both, so
   the UBL writer still writes 0 for an absent value. Code that uses the two properties as `decimal` needs `.Value` or
-  `?? 0m`. This change requires the next major version.
+  `?? 0m`.
+- **Breaking:** `TradeLineItem.AddAdditionalReferencedDocument` takes the type code as `AdditionalReferencedDocumentTypeCode?`,
+  like the property it sets.
 - Empty attribute values (e.g. `unitCode=""` when no unit code is set) are no longer written by the CII 2.x writer.
 - `NOTICE` and README: statement that the library is an application of the ZUGFeRD specification (FeRD/AWV e.V.)
   based on EN 16931, reproduced with the permission of CEN and DIN, as required by FeRD's terms of use; note on the
@@ -36,8 +51,6 @@ only in `Directory.Build.props`. Releases are Git tags `vX.Y.Z`. History of the 
   category and type of UBL lines. They are now read as absent. The transport mode is read the same way for consistency.
 - Document level allowances and charges of VAT category O ("not subject to VAT") no longer carry a VAT rate
   (BR-O-06, BR-O-07).
-- **Breaking:** `TradeLineItem.AddAdditionalReferencedDocument` takes the type code as `AdditionalReferencedDocumentTypeCode?`,
-  like the property it sets.
 - A header accounting account (BT-19) without type code was read with type code 0 and written back as
   `<TypeCode>0</TypeCode>`; it now stays without type code.
 - XRechnung: payment terms without text no longer produce an empty `<ram:Description>` (PEPPOL-EN16931-R008).
