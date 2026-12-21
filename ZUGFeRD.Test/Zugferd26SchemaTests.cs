@@ -28,7 +28,6 @@ namespace s2industries.ZUGFeRD.Test
     /// <summary>
     /// What the library writes (CII, ZUGFeRD 2.x) must be valid against the schemas of ZUGFeRD 2.6.0 / Factur-X 1.10.0
     /// (documentation/zugferd260, Apache-2.0 per FeRD's terms of use). Only own test data is used here.
-    /// MINIMUM is missing: the writer puts elements into MINIMUM that the profile does not allow (also against 2.4).
     /// </summary>
     [TestClass]
     public class Zugferd26SchemaTests : TestBase
@@ -43,6 +42,7 @@ namespace s2industries.ZUGFeRD.Test
 
 
         [TestMethod]
+        [DataRow(Profile.Minimum, "0_Factur-X_1.10.0_MINIMUM", "Factur-X_1.10.0_MINIMUM.xsd")]
         [DataRow(Profile.BasicWL, "1_Factur-X_1.10.0_BASICWL", "Factur-X_1.10.0_BASICWL.xsd")]
         [DataRow(Profile.Basic, "2_Factur-X_1.10.0_BASIC", "Factur-X_1.10.0_BASIC.xsd")]
         [DataRow(Profile.Comfort, "3_Factur-X_1.10.0_EN16931", "Factur-X_1.10.0_EN16931.xsd")]

@@ -790,7 +790,7 @@ namespace s2industries.ZUGFeRD
             #region ActualDeliverySupplyChainEvent
             if (this._Descriptor.ActualDeliveryDate.HasValue)
             {
-                _Writer.WriteStartElement("ram", "ActualDeliverySupplyChainEvent");
+                _Writer.WriteStartElement("ram", "ActualDeliverySupplyChainEvent", ALL_PROFILES ^ Profile.Minimum); // BT-72, not in MINIMUM
                 _Writer.WriteStartElement("ram", "OccurrenceDateTime");
                 _Writer.WriteStartElement("udt", "DateTimeString");
                 _Writer.WriteAttributeString("format", "102");
@@ -1760,7 +1760,7 @@ namespace s2industries.ZUGFeRD
             this._Descriptor.GetApplicableTradeTaxes()?.ForEach(tax =>
             {
                 _WriteComment(writer, options, InvoiceCommentConstants.ApplicableTradeTaxComment);
-                writer.WriteStartElement("ram", "ApplicableTradeTax");
+                writer.WriteStartElement("ram", "ApplicableTradeTax", ALL_PROFILES ^ Profile.Minimum); // BG-23, not in MINIMUM
 
                 writer.WriteStartElement("ram", "CalculatedAmount");
                 writer.WriteValue(_formatDecimal(tax.TaxAmount));
@@ -1957,12 +1957,12 @@ namespace s2industries.ZUGFeRD
 
             if (!string.IsNullOrWhiteSpace(party.ID?.ID))
             {
-                writer.WriteOptionalElementString("ram", "ID", party.ID.ID);
+                writer.WriteOptionalElementString("ram", "ID", party.ID.ID, Profile.BasicWL | Profile.Basic | Profile.Comfort | Profile.Extended | Profile.XRechnung1 | Profile.XRechnung); // not in MINIMUM
             }
 
             if (!String.IsNullOrWhiteSpace(party.GlobalID?.ID) && party.GlobalID.SchemeID.HasValue)
             {
-                writer.WriteStartElement("ram", "GlobalID");
+                writer.WriteStartElement("ram", "GlobalID", Profile.BasicWL | Profile.Basic | Profile.Comfort | Profile.Extended | Profile.XRechnung1 | Profile.XRechnung); // not in MINIMUM
                 writer.WriteAttributeString("schemeID", party.GlobalID.SchemeID.Value.EnumToString());
                 writer.WriteValue(party.GlobalID.ID);
                 writer.WriteEndElement();
@@ -1978,27 +1978,27 @@ namespace s2industries.ZUGFeRD
             if ((this._Descriptor.Profile == Profile.Extended) || partyType.In(PartyTypes.BuyerTradeParty, PartyTypes.SellerTradeParty, PartyTypes.SellerTaxRepresentativeTradeParty, PartyTypes.BuyerTaxRepresentativeTradeParty, PartyTypes.ShipToTradeParty, PartyTypes.ShipToTradeParty, PartyTypes.UltimateShipToTradeParty, PartyTypes.SalesAgentTradeParty))
             {
                 writer.WriteStartElement("ram", "PostalTradeAddress");
-                writer.WriteOptionalElementString("ram", "PostcodeCode", party.Postcode); // buyer: BT-53
+                writer.WriteOptionalElementString("ram", "PostcodeCode", party.Postcode, Profile.BasicWL | Profile.Basic | Profile.Comfort | Profile.Extended | Profile.XRechnung1 | Profile.XRechnung); // buyer: BT-53; MINIMUM: country only
                 string lineOneValue = party.Street; // EN 16931: street first (BT-35, BT-50, ...)
                 // additional line (BT-36, BT-51, ...); without one, the contact name keeps its former place in the address
                 string lineTwoValue = !string.IsNullOrWhiteSpace(party.Street2) ? party.Street2 : party.ContactName;
-                writer.WriteOptionalElementString("ram", "LineOne", lineOneValue); // buyer: BT-50
-                writer.WriteOptionalElementString("ram", "LineTwo", lineTwoValue); // buyer: BT-51
-                writer.WriteOptionalElementString("ram", "LineThree", party.AddressLine3); // buyer: BT-163
-                writer.WriteOptionalElementString("ram", "CityName", party.City); // buyer: BT-52
+                writer.WriteOptionalElementString("ram", "LineOne", lineOneValue, Profile.BasicWL | Profile.Basic | Profile.Comfort | Profile.Extended | Profile.XRechnung1 | Profile.XRechnung); // buyer: BT-50
+                writer.WriteOptionalElementString("ram", "LineTwo", lineTwoValue, Profile.BasicWL | Profile.Basic | Profile.Comfort | Profile.Extended | Profile.XRechnung1 | Profile.XRechnung); // buyer: BT-51
+                writer.WriteOptionalElementString("ram", "LineThree", party.AddressLine3, Profile.BasicWL | Profile.Basic | Profile.Comfort | Profile.Extended | Profile.XRechnung1 | Profile.XRechnung); // buyer: BT-163
+                writer.WriteOptionalElementString("ram", "CityName", party.City, Profile.BasicWL | Profile.Basic | Profile.Comfort | Profile.Extended | Profile.XRechnung1 | Profile.XRechnung); // buyer: BT-52
 
                 if (party.Country != null)
                 {
                     writer.WriteElementString("ram", "CountryID", party.Country.Value.EnumToString()); // buyer: BT-55
                 }
 
-                writer.WriteOptionalElementString("ram", "CountrySubDivisionName", party.CountrySubdivisionName); // BT-79
+                writer.WriteOptionalElementString("ram", "CountrySubDivisionName", party.CountrySubdivisionName, Profile.BasicWL | Profile.Basic | Profile.Comfort | Profile.Extended | Profile.XRechnung1 | Profile.XRechnung); // BT-79
                 writer.WriteEndElement(); // !PostalTradeAddress
             }
 
             if (!String.IsNullOrWhiteSpace(electronicAddress?.Address))
             {
-                writer.WriteStartElement("ram", "URIUniversalCommunication");
+                writer.WriteStartElement("ram", "URIUniversalCommunication", Profile.BasicWL | Profile.Basic | Profile.Comfort | Profile.Extended | Profile.XRechnung1 | Profile.XRechnung); // BT-34/BT-49, not in MINIMUM
                 writer.WriteStartElement("ram", "URIID");
                 writer.WriteAttributeString("schemeID", electronicAddress.ElectronicAddressSchemeID.EnumToString());
                 writer.WriteValue(electronicAddress.Address);
