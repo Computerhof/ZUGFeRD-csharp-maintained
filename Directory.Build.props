@@ -5,7 +5,7 @@
     so existing code keeps compiling; only the NuGet package IDs differ (ChriveSolutions.*).
   -->
   <PropertyGroup>
-    <Version>18.3.0</Version>
+    <Version>19.0.0</Version>
     <AssemblyVersion>$(Version)</AssemblyVersion>
     <FileVersion>$(Version)</FileVersion>
     <Authors>Stephan Stapel; chrive-solutions e.U.</Authors>
