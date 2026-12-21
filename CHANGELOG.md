@@ -12,6 +12,11 @@ only in `Directory.Build.props`. Releases are Git tags `vX.Y.Z`. History of the 
   copyright of the material in `documentation/`.
 - The NuGet packages now contain the `NOTICE` file (Apache-2.0 section 4(d)); before, it was only in the repository.
 
+### Fixed
+- An allowance or charge without a reason code (BT-98, BT-105, BT-140, BT-145) was read with the first value of the
+  code list: 41 "Bonus for works ahead of schedule" for allowances, AA for charges. Saving such an invoice again wrote
+  that invented code. It is now read as "no code" by the CII 2.0, CII 2.x and UBL readers, as the 1.0 reader already did.
+
 ## [18.3.0] - 2026-12-16
 
 ### Added

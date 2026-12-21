@@ -716,7 +716,7 @@ namespace s2industries.ZUGFeRD
                                                  actualAmount,
                                                  chargePercentage,
                                                  reason,
-                                                 EnumExtensions.StringToEnum<ChargeReasonCodes>(reasonCode));
+                                                 EnumExtensions.StringToNullableEnum<ChargeReasonCodes>(reasonCode));
                 }
                 else // allowance
                 {
@@ -725,7 +725,7 @@ namespace s2industries.ZUGFeRD
                                                     actualAmount,
                                                     chargePercentage,
                                                     reason,
-                                                    EnumExtensions.StringToEnum<AllowanceReasonCodes>(reasonCode));
+                                                    EnumExtensions.StringToNullableEnum<AllowanceReasonCodes>(reasonCode));
                 }
             }
 
@@ -744,7 +744,7 @@ namespace s2industries.ZUGFeRD
                                         priceBasisAmount,
                                         actualAmount,
                                         reason,
-                                        EnumExtensions.StringToEnum<ChargeReasonCodes>(reasonCode));
+                                        EnumExtensions.StringToNullableEnum<ChargeReasonCodes>(reasonCode));
                 }
                 else // allowance
                 {
@@ -752,7 +752,7 @@ namespace s2industries.ZUGFeRD
                                            priceBasisAmount,
                                            actualAmount,
                                            reason,
-                                           EnumExtensions.StringToEnum<AllowanceReasonCodes>(reasonCode));
+                                           EnumExtensions.StringToNullableEnum<AllowanceReasonCodes>(reasonCode));
                 }
             }
 
