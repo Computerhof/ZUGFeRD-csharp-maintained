@@ -159,7 +159,7 @@ namespace s2industries.ZUGFeRD
                 }
 
                 // is this a comment?
-                if ((tradeLineItem.AssociatedDocument?.Notes.Count > 0) && (tradeLineItem.BilledQuantity == 0) && (String.IsNullOrWhiteSpace(tradeLineItem.Description)))
+                if ((tradeLineItem.AssociatedDocument?.Notes.Count > 0) && ((tradeLineItem.BilledQuantity ?? 0m) == 0m) && (String.IsNullOrWhiteSpace(tradeLineItem.Description)))
                 {
                     _Writer.WriteEndElement(); // !ram:IncludedSupplyChainTradeLineItemComment
                     continue;
@@ -331,21 +331,24 @@ namespace s2industries.ZUGFeRD
                 }
 
                 _WriteComment(_Writer, options, InvoiceCommentConstants.NetPriceProductTradePriceComment);
-                _Writer.WriteStartElement("ram", "NetPriceProductTradePrice");
-                _writeOptionalAdaptiveAmount(_Writer, "ram", "ChargeAmount", tradeLineItem.NetUnitPrice, 2, 4);
-
-                if (tradeLineItem.NetQuantity.HasValue)
+                if (tradeLineItem.NetUnitPrice.HasValue)
                 {
-                    _writeElementWithAttribute(_Writer, "ram", "BasisQuantity", "unitCode", tradeLineItem.UnitCode.EnumToString(), _formatDecimal(tradeLineItem.NetQuantity.Value, 4));
+                    _Writer.WriteStartElement("ram", "NetPriceProductTradePrice");
+                    _writeOptionalAdaptiveAmount(_Writer, "ram", "ChargeAmount", tradeLineItem.NetUnitPrice, 2, 4);
+
+                    if (tradeLineItem.NetQuantity.HasValue)
+                    {
+                        _writeElementWithAttribute(_Writer, "ram", "BasisQuantity", "unitCode", tradeLineItem.UnitCode.EnumToString(), _formatDecimal(tradeLineItem.NetQuantity.Value, 4));
+                    }
+                    _Writer.WriteEndElement(); // ram:NetPriceProductTradePrice
                 }
-                _Writer.WriteEndElement(); // ram:NetPriceProductTradePrice
 
                 _Writer.WriteEndElement(); // !ram:SpecifiedLineTradeAgreement
 
                 if (_Descriptor.Profile != Profile.Basic)
                 {
                     _Writer.WriteStartElement("ram", "SpecifiedLineTradeDelivery");
-                    _writeElementWithAttribute(_Writer, "ram", "BilledQuantity", "unitCode", tradeLineItem.UnitCode.EnumToString(), _formatDecimal(tradeLineItem.BilledQuantity, 4));
+                    if (tradeLineItem.BilledQuantity.HasValue) { _writeElementWithAttribute(_Writer, "ram", "BilledQuantity", "unitCode", tradeLineItem.UnitCode.EnumToString(), _formatDecimal(tradeLineItem.BilledQuantity, 4)); }
                     if ((tradeLineItem.ChargeFreeQuantity.HasValue) && (descriptor.Profile == Profile.Extended))
                     {
                         _writeElementWithAttribute(_Writer, "ram", "ChargeFreeQuantity", "unitCode", tradeLineItem.ChargeFreeUnitCode.EnumToString(), _formatDecimal(tradeLineItem.ChargeFreeQuantity, 4));
@@ -400,7 +403,7 @@ namespace s2industries.ZUGFeRD
                 else
                 {
                     _Writer.WriteStartElement("ram", "SpecifiedLineTradeDelivery");
-                    _writeElementWithAttribute(_Writer, "ram", "BilledQuantity", "unitCode", tradeLineItem.UnitCode.EnumToString(), _formatDecimal(tradeLineItem.BilledQuantity, 4));
+                    if (tradeLineItem.BilledQuantity.HasValue) { _writeElementWithAttribute(_Writer, "ram", "BilledQuantity", "unitCode", tradeLineItem.UnitCode.EnumToString(), _formatDecimal(tradeLineItem.BilledQuantity, 4)); }
                     _Writer.WriteEndElement(); // !ram:SpecifiedLineTradeDelivery
                 }
 
@@ -451,7 +454,7 @@ namespace s2industries.ZUGFeRD
                 }
                 else
                 {
-                    total = tradeLineItem.NetUnitPrice * tradeLineItem.BilledQuantity;
+                    total = (tradeLineItem.NetUnitPrice ?? 0m) * (tradeLineItem.BilledQuantity ?? 0m);
                     if (tradeLineItem.NetQuantity.HasValue && (tradeLineItem.NetQuantity.Value != 0))
                     {
                         total /= tradeLineItem.NetQuantity.Value;

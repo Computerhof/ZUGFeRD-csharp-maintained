@@ -183,7 +183,7 @@ namespace s2industries.ZUGFeRD
 
                 // is this a comment?
                 bool isCommentItem = false;
-                if ((tradeLineItem.AssociatedDocument?.Notes.Count > 0) && (tradeLineItem.BilledQuantity == 0) && (String.IsNullOrWhiteSpace(tradeLineItem.Description)))
+                if ((tradeLineItem.AssociatedDocument?.Notes.Count > 0) && ((tradeLineItem.BilledQuantity ?? 0m) == 0m) && (String.IsNullOrWhiteSpace(tradeLineItem.Description)))
                 {
                     isCommentItem = true;
                 }
@@ -415,14 +415,17 @@ namespace s2industries.ZUGFeRD
                     #region NetPriceProductTradePrice
                     //The net price includes all charges and allowances, but not the VAT.
                     _WriteComment(_Writer, options, InvoiceCommentConstants.NetPriceProductTradePriceComment);
-                    _Writer.WriteStartElement("ram", "NetPriceProductTradePrice", Profile.Basic | Profile.Comfort | Profile.Extended | Profile.XRechnung1 | Profile.XRechnung);
-                    _writeOptionalAdaptiveAmount(_Writer, "ram", "ChargeAmount", tradeLineItem.NetUnitPrice, 2, 4); // BT-146
-
-                    if (tradeLineItem.NetQuantity.HasValue)
+                    if (tradeLineItem.NetUnitPrice.HasValue) // absent e.g. on GROUP lines (EXTENDED)
                     {
-                        _writeElementWithAttributeWithPrefix(_Writer, "ram", "BasisQuantity", "unitCode", tradeLineItem.UnitCode.EnumToString(), _formatDecimal(tradeLineItem.NetQuantity.Value, 4));
+                        _Writer.WriteStartElement("ram", "NetPriceProductTradePrice", Profile.Basic | Profile.Comfort | Profile.Extended | Profile.XRechnung1 | Profile.XRechnung);
+                        _writeOptionalAdaptiveAmount(_Writer, "ram", "ChargeAmount", tradeLineItem.NetUnitPrice, 2, 4); // BT-146
+
+                        if (tradeLineItem.NetQuantity.HasValue)
+                        {
+                            _writeElementWithAttributeWithPrefix(_Writer, "ram", "BasisQuantity", "unitCode", tradeLineItem.UnitCode.EnumToString(), _formatDecimal(tradeLineItem.NetQuantity.Value, 4));
+                        }
+                        _Writer.WriteEndElement(); // ram:NetPriceProductTradePrice(Basic|Comfort|Extended|XRechnung)
                     }
-                    _Writer.WriteEndElement(); // ram:NetPriceProductTradePrice(Basic|Comfort|Extended|XRechnung)
                     #endregion // !NetPriceProductTradePrice(Basic|Comfort|Extended|XRechnung)
 
                     #region UltimateCustomerOrderReferencedDocument
@@ -434,7 +437,10 @@ namespace s2industries.ZUGFeRD
 
                 #region SpecifiedLineTradeDelivery (Basic, Comfort, Extended)
                 _Writer.WriteStartElement("ram", "SpecifiedLineTradeDelivery", Profile.Basic | Profile.Comfort | Profile.Extended | Profile.XRechnung1 | Profile.XRechnung);
-                _writeElementWithAttributeWithPrefix(_Writer, "ram", "BilledQuantity", "unitCode", tradeLineItem.UnitCode.EnumToString(), _formatDecimal(tradeLineItem.BilledQuantity, 4));
+                if (tradeLineItem.BilledQuantity.HasValue) // absent e.g. on GROUP lines (EXTENDED)
+                {
+                    _writeElementWithAttributeWithPrefix(_Writer, "ram", "BilledQuantity", "unitCode", tradeLineItem.UnitCode.EnumToString(), _formatDecimal(tradeLineItem.BilledQuantity, 4));
+                }
                 if (tradeLineItem.ChargeFreeQuantity.HasValue)
                 {
                     _writeElementWithAttributeWithPrefix(_Writer, "ram", "ChargeFreeQuantity", "unitCode", tradeLineItem.ChargeFreeUnitCode.EnumToString(), _formatDecimal(tradeLineItem.ChargeFreeQuantity, 4), Profile.Extended);
@@ -568,7 +574,7 @@ namespace s2industries.ZUGFeRD
                 }
                 else
                 {
-                    lineTotalAmount = tradeLineItem.NetUnitPrice * tradeLineItem.BilledQuantity;
+                    lineTotalAmount = (tradeLineItem.NetUnitPrice ?? 0m) * (tradeLineItem.BilledQuantity ?? 0m);
                     if (tradeLineItem.NetQuantity.HasValue && (tradeLineItem.NetQuantity.Value != 0))
                     {
                         lineTotalAmount /= tradeLineItem.NetQuantity.Value;
@@ -1740,7 +1746,10 @@ namespace s2industries.ZUGFeRD
         private void _writeElementWithAttribute(ProfileAwareXmlTextWriter writer, string prefix, string tagName, string attributeName, string attributeValue, string nodeValue, Profile profile = Profile.Unknown)
         {
             writer.WriteStartElement(prefix, tagName, profile);
-            writer.WriteAttributeString(attributeName, attributeValue);
+            if (!String.IsNullOrEmpty(attributeValue))
+            {
+                writer.WriteAttributeString(attributeName, attributeValue);
+            }
             writer.WriteValue(nodeValue);
             writer.WriteEndElement(); // !tagName
         } // !_writeElementWithAttribute()
@@ -1749,7 +1758,10 @@ namespace s2industries.ZUGFeRD
         private void _writeElementWithAttributeWithPrefix(ProfileAwareXmlTextWriter writer, string prefix, string tagName, string attributeName, string attributeValue, string nodeValue, Profile profile = Profile.Unknown)
         {
             writer.WriteStartElement(prefix, tagName, profile);
-            writer.WriteAttributeString(attributeName, attributeValue);
+            if (!String.IsNullOrEmpty(attributeValue))
+            {
+                writer.WriteAttributeString(attributeName, attributeValue);
+            }
             writer.WriteValue(nodeValue);
             writer.WriteEndElement(); // !tagName
         } // !_writeElementWithAttribute()

@@ -12,6 +12,13 @@ only in `Directory.Build.props`. Releases are Git tags `vX.Y.Z`. History of the 
   them (#8).
 
 ### Changed
+- **Breaking:** `TradeLineItem.BilledQuantity` (BT-129) and `TradeLineItem.NetUnitPrice` (BT-146) are now `decimal?`.
+  Both are optional in EXTENDED, e.g. on GROUP lines that only carry a line total for their sub-lines. Before, an absent
+  value was read as 0 and written back as quantity 0 with an empty `unitCode` and net price 0.00, which is invalid
+  against ZUGFeRD 2.6. Now an absent value stays `null` and is not written (CII 1.0, 2.0, 2.x). UBL requires both, so
+  the UBL writer still writes 0 for an absent value. Code that uses the two properties as `decimal` needs `.Value` or
+  `?? 0m`. This change requires the next major version.
+- Empty attribute values (e.g. `unitCode=""` when no unit code is set) are no longer written by the CII 2.x writer.
 - `NOTICE` and README: statement that the library is an application of the ZUGFeRD specification (FeRD/AWV e.V.)
   based on EN 16931, reproduced with the permission of CEN and DIN, as required by FeRD's terms of use; note on the
   copyright of the material in `documentation/`.
