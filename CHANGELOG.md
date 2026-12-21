@@ -6,6 +6,11 @@ only in `Directory.Build.props`. Releases are Git tags `vX.Y.Z`. History of the 
 
 ## [Unreleased]
 
+### Added
+- Schemas and Schematron of ZUGFeRD 2.6.0 / Factur-X 1.10.0 in `documentation/zugferd260` (Apache-2.0 per FeRD's terms
+  of use). The tests check that invoices written in BASIC WL, BASIC, EN 16931, XRechnung and EXTENDED are valid against
+  them (#8).
+
 ### Changed
 - `NOTICE` and README: statement that the library is an application of the ZUGFeRD specification (FeRD/AWV e.V.)
   based on EN 16931, reproduced with the permission of CEN and DIN, as required by FeRD's terms of use; note on the
