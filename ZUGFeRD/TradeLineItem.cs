@@ -104,7 +104,7 @@ namespace s2industries.ZUGFeRD
         ///
         /// BT-129
         /// </summary>
-        public decimal BilledQuantity { get; set; }
+        public decimal? BilledQuantity { get; set; }
 
         /// <summary>
         /// No charge quantity
@@ -199,7 +199,7 @@ namespace s2industries.ZUGFeRD
         ///
         /// BT-146
         /// </summary>        
-        public decimal NetUnitPrice { get; set; }
+        public decimal? NetUnitPrice { get; set; }
 
         /// <summary>
         /// The number of item units to which the gross unit price applies.

@@ -81,7 +81,7 @@ namespace s2industries.ZUGFeRD
             decimal lineTotal = 0m;
             foreach (TradeLineItem item in descriptor.GetTradeLineItems())
             {
-                decimal total = decimal.Multiply(item.NetUnitPrice, item.BilledQuantity);
+                decimal total = decimal.Multiply(item.NetUnitPrice ?? 0m, item.BilledQuantity ?? 0m); // absent (e.g. GROUP lines): 0
 
                 // BT-146 is stated per price base quantity BT-149; an absent base quantity means 1.
                 if (item.NetQuantity.HasValue)
