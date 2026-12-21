@@ -25,6 +25,13 @@ only in `Directory.Build.props`. Releases are Git tags `vX.Y.Z`. History of the 
 - The NuGet packages now contain the `NOTICE` file (Apache-2.0 section 4(d)); before, it was only in the repository.
 
 ### Fixed
+- More codes that were missing in the invoice were read as the first value of their code list: the type code of
+  additional referenced documents (CII 1.0, 2.0, 2.x; in UBL a missing code still means 916 by definition) and the VAT
+  category and type of UBL lines. They are now read as absent. The transport mode is read the same way for consistency.
+- Document level allowances and charges of VAT category O ("not subject to VAT") no longer carry a VAT rate
+  (BR-O-06, BR-O-07).
+- **Breaking:** `TradeLineItem.AddAdditionalReferencedDocument` takes the type code as `AdditionalReferencedDocumentTypeCode?`,
+  like the property it sets.
 - A header accounting account (BT-19) without type code was read with type code 0 and written back as
   `<TypeCode>0</TypeCode>`; it now stays without type code.
 - XRechnung: payment terms without text no longer produce an empty `<ram:Description>` (PEPPOL-EN16931-R008).
