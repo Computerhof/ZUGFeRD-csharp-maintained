@@ -6,6 +6,10 @@ only in `Directory.Build.props`. Releases are Git tags `vX.Y.Z`. History of the 
 
 ## [Unreleased]
 
+### Added
+- Every release tag now also creates a GitHub release with the CHANGELOG section as notes and the packages plus
+  `SHA256SUMS.txt` attached.
+
 ## [19.0.0] - 2026-12-21
 
 Major version: ZUGFeRD 2.6 groundwork (#8) and fixes for values that were invented when reading.
