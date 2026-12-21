@@ -11,6 +11,12 @@ only in `Directory.Build.props`. Releases are Git tags `vX.Y.Z`. History of the 
   of use). The tests check that invoices written in BASIC WL, BASIC, EN 16931, XRechnung and EXTENDED are valid against
   them (#8).
 
+### Removed
+- **Breaking:** `InvoiceDescriptor._InvoiceReferencedDocuments` and `InvoiceDescriptor._ReceivableSpecifiedTradeAccountingAccounts`
+  are no longer public; use `AddInvoiceReferencedDocument`/`GetInvoiceReferencedDocuments` and
+  `AddReceivableSpecifiedTradeAccountingAccount`/`GetReceivableSpecifiedTradeAccountingAccounts`.
+- **Breaking:** `InvoiceDescriptor.AddTradeeCharge` (misspelt, already marked obsolete as an error); use `AddTradeCharge`.
+
 ### Changed
 - **Breaking:** `TradeLineItem.BilledQuantity` (BT-129) and `TradeLineItem.NetUnitPrice` (BT-146) are now `decimal?`.
   Both are optional in EXTENDED, e.g. on GROUP lines that only carry a line total for their sub-lines. Before, an absent

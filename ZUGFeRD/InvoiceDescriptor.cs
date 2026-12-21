@@ -463,14 +463,14 @@ namespace s2industries.ZUGFeRD
         ///
         /// BG-3
         /// </summary>
-        public List<InvoiceReferencedDocument> _InvoiceReferencedDocuments { get; internal set; } = new List<InvoiceReferencedDocument>();
+        internal List<InvoiceReferencedDocument> _InvoiceReferencedDocuments { get; set; } = new List<InvoiceReferencedDocument>();
 
         /// <summary>
         /// Detailed information about the accounting reference
         ///
         /// BT-19
         /// </summary>        
-        public List<ReceivableSpecifiedTradeAccountingAccount> _ReceivableSpecifiedTradeAccountingAccounts { get; internal set; } = new List<ReceivableSpecifiedTradeAccountingAccount>();
+        internal List<ReceivableSpecifiedTradeAccountingAccount> _ReceivableSpecifiedTradeAccountingAccounts { get; set; } = new List<ReceivableSpecifiedTradeAccountingAccount>();
 
         /// <summary>
         /// Credit Transfer
@@ -546,7 +546,6 @@ namespace s2industries.ZUGFeRD
                 return _Detect(fs, "No ZUGFeRD invoice reader was able to parse this file '" + filename + "'!").Value;
             }
         } // !GetVersion()
-
 
 
         /// <summary>
@@ -1229,28 +1228,6 @@ namespace s2industries.ZUGFeRD
                 }
             });
         } // !AddTradeAllowance()
-
-
-        /// <summary>
-        /// Adds a charge on document level.
-        ///
-        /// BG-21
-        /// Allowance represents a discount whereas charge represents a surcharge.
-        /// </summary>        
-        /// <param name="basisAmount">Base amount (basis of charge)</param>
-        /// <param name="currency">Curency of the charge</param>
-        /// <param name="actualAmount">Actual charge amount</param>
-        /// <param name="chargePercentage">Actual charge percentage</param>
-        /// <param name="reason">Reason for the charge</param>
-        /// <param name="taxTypeCode">VAT type code for document level charge</param>
-        /// <param name="taxCategoryCode">VAT type code for document level charge</param>
-        /// <param name="taxPercent">VAT rate for the charge</param>
-        /// <param name="reasonCode">Reason code for the charge</param>
-        [Obsolete("This function has a typo in the function name. Please use `AddTradeCharge` instead.", true)]
-        public void AddTradeeCharge(decimal? basisAmount, CurrencyCodes currency, decimal actualAmount, decimal? chargePercentage, string reason, TaxTypes taxTypeCode, TaxCategoryCodes taxCategoryCode, decimal taxPercent, ChargeReasonCodes? reasonCode = null)
-        {
-            _AddTradeCharge(basisAmount, currency, actualAmount, chargePercentage, reason, taxTypeCode, taxCategoryCode, taxPercent, reasonCode);
-        } // !AddTradeCharge()
 
 
         /// <summary>
