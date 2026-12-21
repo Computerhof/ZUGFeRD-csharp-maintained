@@ -698,7 +698,7 @@ namespace s2industries.ZUGFeRD
                 _Writer.WriteStartElement("cbc", "CreditedQuantity");
             }
             _Writer.WriteAttributeString("unitCode", tradeLineItem.UnitCode.EnumToString());
-            _Writer.WriteValue(_formatDecimal(tradeLineItem.BilledQuantity, 4));
+            _Writer.WriteValue(_formatDecimal(tradeLineItem.BilledQuantity ?? 0m, 4)); // mandatory in UBL
             _Writer.WriteEndElement(); // !InvoicedQuantity || CreditedQuantity
 
             _WriteComment(_Writer, options, InvoiceCommentConstants.SpecifiedTradeSettlementLineMonetarySummationComment);
@@ -709,7 +709,7 @@ namespace s2industries.ZUGFeRD
             }
             else
             {
-                lineTotalAmount = tradeLineItem.NetUnitPrice * tradeLineItem.BilledQuantity;
+                lineTotalAmount = (tradeLineItem.NetUnitPrice ?? 0m) * (tradeLineItem.BilledQuantity ?? 0m);
                 if (tradeLineItem.NetQuantity.HasValue && (tradeLineItem.NetQuantity.Value != 0))
                 {
                     lineTotalAmount /= tradeLineItem.NetQuantity.Value;
@@ -815,7 +815,7 @@ namespace s2industries.ZUGFeRD
             _Writer.WriteAttributeString("currencyID", this._Descriptor.Currency.EnumToString());
             // UBL-DT-01 explicitly excempts the price amount from the 2 decimal rule for amount elements,
             // thus allowing for 4 decimal places (needed for e.g. fuel prices)
-            _Writer.WriteValue(_formatDecimal(tradeLineItem.NetUnitPrice, 4));
+            _Writer.WriteValue(_formatDecimal(tradeLineItem.NetUnitPrice ?? 0m, 4)); // mandatory in UBL
             _Writer.WriteEndElement();
 
             if (tradeLineItem.NetQuantity.HasValue)
