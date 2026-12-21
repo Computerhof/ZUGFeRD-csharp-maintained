@@ -489,7 +489,7 @@ namespace s2industries.ZUGFeRD
             {
                 retval.AddReceivableSpecifiedTradeAccountingAccount(
                     AccountID: XmlUtils.NodeAsString(node, ".//ram:ID", nsmgr),
-                    AccountTypeCode: XmlUtils.NodeAsEnum<AccountingAccountTypeCodes>(node, ".//ram:TypeCode", nsmgr)
+                    AccountTypeCode: EnumExtensions.StringToNullableEnum<AccountingAccountTypeCodes>(XmlUtils.NodeAsString(node, ".//ram:TypeCode", nsmgr))
                 );
             }
 

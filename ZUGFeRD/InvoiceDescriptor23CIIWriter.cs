@@ -1129,10 +1129,13 @@ namespace s2industries.ZUGFeRD
                             dueDate = dueDate ?? paymentTerms.DueDate;
                         }
 
-                        _Writer.WriteStartElement("ram", "Description");
-                        _Writer.WriteRawString(sbPaymentNotes.ToString().TrimEnd()); // BT-20
-                        _Writer.WriteRawString("\n");
-                        _Writer.WriteEndElement(); // !ram:Description
+                        if (!String.IsNullOrWhiteSpace(sbPaymentNotes.ToString())) // no empty element (PEPPOL-EN16931-R008)
+                        {
+                            _Writer.WriteStartElement("ram", "Description");
+                            _Writer.WriteRawString(sbPaymentNotes.ToString().TrimEnd()); // BT-20
+                            _Writer.WriteRawString("\n");
+                            _Writer.WriteEndElement(); // !ram:Description
+                        }
                         if (dueDate.HasValue)
                         {
                             _Writer.WriteStartElement("ram", "DueDateDateTime");

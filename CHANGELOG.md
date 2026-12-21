@@ -25,6 +25,9 @@ only in `Directory.Build.props`. Releases are Git tags `vX.Y.Z`. History of the 
 - The NuGet packages now contain the `NOTICE` file (Apache-2.0 section 4(d)); before, it was only in the repository.
 
 ### Fixed
+- A header accounting account (BT-19) without type code was read with type code 0 and written back as
+  `<TypeCode>0</TypeCode>`; it now stays without type code.
+- XRechnung: payment terms without text no longer produce an empty `<ram:Description>` (PEPPOL-EN16931-R008).
 - MINIMUM: the CII 2.x writer put elements into MINIMUM that the profile does not allow (seller/buyer ID and global ID,
   address details other than the country, electronic address, delivery date, VAT breakdown). The output was invalid
   against the MINIMUM schema of ZUGFeRD 2.4 and 2.6; it is now valid against both.
