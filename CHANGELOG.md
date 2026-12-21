@@ -25,6 +25,9 @@ only in `Directory.Build.props`. Releases are Git tags `vX.Y.Z`. History of the 
 - The NuGet packages now contain the `NOTICE` file (Apache-2.0 section 4(d)); before, it was only in the repository.
 
 ### Fixed
+- MINIMUM: the CII 2.x writer put elements into MINIMUM that the profile does not allow (seller/buyer ID and global ID,
+  address details other than the country, electronic address, delivery date, VAT breakdown). The output was invalid
+  against the MINIMUM schema of ZUGFeRD 2.4 and 2.6; it is now valid against both.
 - An allowance or charge without a reason code (BT-98, BT-105, BT-140, BT-145) was read with the first value of the
   code list: 41 "Bonus for works ahead of schedule" for allowances, AA for charges. Saving such an invoice again wrote
   that invented code. It is now read as "no code" by the CII 2.0, CII 2.x and UBL readers, as the 1.0 reader already did.
