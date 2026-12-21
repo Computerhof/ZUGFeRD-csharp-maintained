@@ -27,7 +27,8 @@ This repository is a fork of [ZUGFeRD-csharp](https://github.com/stephanstapel/Z
 | `ChriveSolutions.ZUGFeRD.PDF` | Embed the invoice XML into a PDF/A-3 document |
 
 Both are published on GitHub Packages (`https://nuget.pkg.github.com/Computerhof/index.json`); GitHub requires a token
-with `read:packages` even for public packages. Assembly names and namespaces (`s2industries.ZUGFeRD`) are unchanged
+with `read:packages` even for public packages. Every version also has a GitHub release with its CHANGELOG section
+and the packages plus `SHA256SUMS.txt` attached, for use without a token. Assembly names and namespaces (`s2industries.ZUGFeRD`) are unchanged
 from the original, so existing code compiles without changes. Only `ZUGFeRD` and `ZUGFeRD.PDF` are maintained; the
 other projects in this repository (Excel, Render) are kept as they were.
 
