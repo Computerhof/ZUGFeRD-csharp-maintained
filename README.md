@@ -16,6 +16,8 @@ This repository is a fork of [ZUGFeRD-csharp](https://github.com/stephanstapel/Z
 - **Material in `documentation/`** (specifications, schemas, samples, code lists) comes from the original repository and
   is copyright of its publishers (e.g. FeRD/AWV e.V., KoSIT). It is not covered by this repository's licence, except
   where its publisher licenses it otherwise (FeRD: schemas and Schematron under Apache-2.0).
+  `documentation/zugferd260` was added by the fork and contains only the schemas and Schematron of ZUGFeRD 2.6.0;
+  documents and samples of 2.6 are on FeRD's download page.
 
 ## Packages
 
